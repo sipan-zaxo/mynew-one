@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "UniHub",
+    "tagline": "Everything a university student needs in one app.",
+    "continue": "Continue",
+    "skip": "Skip",
+    "save": "Save",
+    "cancel": "Cancel",
+    "done": "Done",
+    "retry": "Try again",
+    "search": "Search",
+    "seeAll": "See all",
+    "loading": "Loading…",
+    "offline": "You're offline — showing saved content",
+    "comingSoon": "Coming soon"
+  },
+  "tabs": {
+    "home": "Home",
+    "community": "Community",
+    "library": "Library",
+    "chats": "Chats",
+    "profile": "Profile"
+  },
+  "auth": {
+    "welcomeTitle": "Your campus, in your pocket",
+    "login": "Log in",
+    "register": "Create account",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
+    "continueAsGuest": "Continue as guest",
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "forgotPassword": "Forgot password?",
+    "verifyEmailTitle": "Check your inbox",
+    "verifyEmailBody": "We sent a 6-digit code to {{email}}",
+    "resendCode": "Resend code",
+    "guestGateTitle": "Create your account",
+    "guestGateBody": "Sign up to post, chat, and use the AI assistant."
+  },
+  "onboarding": {
+    "chooseUniversity": "Choose your university",
+    "chooseDepartment": "Choose your department",
+    "chooseInterests": "What are you into?",
+    "interestsHint": "Pick at least 3",
+    "addPhoto": "Add a profile photo",
+    "notificationsTitle": "Stay in the loop",
+    "notificationsBody": "Get notified about replies, events, and your streak."
+  },
+  "home": {
+    "greetingMorning": "Good morning, {{name}}",
+    "greetingAfternoon": "Good afternoon, {{name}}",
+    "greetingEvening": "Good evening, {{name}}",
+    "continueStudying": "Continue studying",
+    "upcomingEvents": "Upcoming events",
+    "recentNotes": "Recent notes",
+    "fromCommunity": "From your communities",
+    "dayStreak": "{{count}}-day streak"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "network": "No connection. Check your internet and try again.",
+    "notFound": "This content isn't available anymore."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": { "system": "System", "light": "Light", "dark": "Dark" },
+    "language": "Language",
+    "notifications": "Notifications",
+    "privacy": "Privacy",
+    "blockedUsers": "Blocked users",
+    "support": "Support",
+    "about": "About"
+  }
+}

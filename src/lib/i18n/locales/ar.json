@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "يونيهب",
+    "tagline": "كل ما يحتاجه طالب الجامعة في تطبيق واحد.",
+    "continue": "متابعة",
+    "skip": "تخطي",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "done": "تم",
+    "retry": "حاول مرة أخرى",
+    "search": "بحث",
+    "seeAll": "عرض الكل",
+    "loading": "جارٍ التحميل…",
+    "offline": "أنت غير متصل — يتم عرض المحتوى المحفوظ",
+    "comingSoon": "قريباً"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "community": "المجتمع",
+    "library": "المكتبة",
+    "chats": "المحادثات",
+    "profile": "الملف الشخصي"
+  },
+  "auth": {
+    "welcomeTitle": "جامعتك في جيبك",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "continueWithGoogle": "المتابعة عبر جوجل",
+    "continueWithApple": "المتابعة عبر آبل",
+    "continueAsGuest": "المتابعة كضيف",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "verifyEmailTitle": "تحقق من بريدك",
+    "verifyEmailBody": "أرسلنا رمزاً من 6 أرقام إلى {{email}}",
+    "resendCode": "إعادة إرسال الرمز",
+    "guestGateTitle": "أنشئ حسابك",
+    "guestGateBody": "سجّل لتتمكن من النشر والمحادثة واستخدام المساعد الذكي."
+  },
+  "onboarding": {
+    "chooseUniversity": "اختر جامعتك",
+    "chooseDepartment": "اختر قسمك",
+    "chooseInterests": "ما هي اهتماماتك؟",
+    "interestsHint": "اختر 3 على الأقل",
+    "addPhoto": "أضف صورة شخصية",
+    "notificationsTitle": "ابقَ على اطلاع",
+    "notificationsBody": "احصل على إشعارات بالردود والفعاليات وسلسلة أيامك."
+  },
+  "home": {
+    "greetingMorning": "صباح الخير، {{name}}",
+    "greetingAfternoon": "مساء الخير، {{name}}",
+    "greetingEvening": "مساء الخير، {{name}}",
+    "continueStudying": "واصل الدراسة",
+    "upcomingEvents": "الفعاليات القادمة",
+    "recentNotes": "أحدث الملاحظات",
+    "fromCommunity": "من مجتمعاتك",
+    "dayStreak": "سلسلة {{count}} يوم"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما",
+    "network": "لا يوجد اتصال. تحقق من الإنترنت وحاول مجدداً.",
+    "notFound": "هذا المحتوى لم يعد متاحاً."
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "appearance": "المظهر",
+    "theme": { "system": "النظام", "light": "فاتح", "dark": "داكن" },
+    "language": "اللغة",
+    "notifications": "الإشعارات",
+    "privacy": "الخصوصية",
+    "blockedUsers": "المستخدمون المحظورون",
+    "support": "الدعم",
+    "about": "حول"
+  }
+}

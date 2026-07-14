@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "UniHub",
+    "tagline": "Her tiştê ku xwendekarekî zanîngehê hewce dike di yek sepanê de.",
+    "continue": "Berdewam",
+    "skip": "Derbas bike",
+    "save": "Tomar bike",
+    "cancel": "Betal bike",
+    "done": "Temam",
+    "retry": "Dîsa biceribîne",
+    "search": "Lêgerîn",
+    "seeAll": "Hemûyan bibîne",
+    "loading": "Tê barkirin…",
+    "offline": "Tu offline yî — naveroka tomarkirî tê nîşandan",
+    "comingSoon": "Di demek nêz de"
+  },
+  "tabs": {
+    "home": "Mal",
+    "community": "Civak",
+    "library": "Pirtûkxane",
+    "chats": "Axaftin",
+    "profile": "Profîl"
+  },
+  "auth": {
+    "welcomeTitle": "Kampusa te, di berîka te de",
+    "login": "Têkeve",
+    "register": "Hesab çêke",
+    "continueWithGoogle": "Bi Google berdewam bike",
+    "continueWithApple": "Bi Apple berdewam bike",
+    "continueAsGuest": "Wek mêvan berdewam bike",
+    "email": "E-name",
+    "password": "Şîfre",
+    "fullName": "Navê tevahî",
+    "forgotPassword": "Şîfre ji bîr kir?",
+    "verifyEmailTitle": "E-nameya xwe kontrol bike",
+    "verifyEmailBody": "Me kodek 6-hejmarî şand bo {{email}}",
+    "resendCode": "Kodê dîsa bişîne",
+    "guestGateTitle": "Hesabê xwe çêke",
+    "guestGateBody": "Tomar bibe ji bo parvekirin, axaftin û bikaranîna alîkarê zîrek."
+  },
+  "onboarding": {
+    "chooseUniversity": "Zanîngeha xwe hilbijêre",
+    "chooseDepartment": "Beşa xwe hilbijêre",
+    "chooseInterests": "Tu ji çi hez dikî?",
+    "interestsHint": "Herî kêm 3 hilbijêre",
+    "addPhoto": "Wêneyê profîlê zêde bike",
+    "notificationsTitle": "Agahdar bimîne",
+    "notificationsBody": "Agahdariyên bersivan, bûyeran û zincîra xwe bistîne."
+  },
+  "home": {
+    "greetingMorning": "Beyanî baş, {{name}}",
+    "greetingAfternoon": "Nîvro baş, {{name}}",
+    "greetingEvening": "Êvar baş, {{name}}",
+    "continueStudying": "Berdewamiya xwendinê",
+    "upcomingEvents": "Bûyerên bên",
+    "recentNotes": "Notên dawî",
+    "fromCommunity": "Ji civakên te",
+    "dayStreak": "Zincîra {{count}} rojan"
+  },
+  "errors": {
+    "generic": "Çewtiyek çêbû",
+    "network": "Girêdan tune. Înterneta xwe kontrol bike û dîsa biceribîne.",
+    "notFound": "Ev naverok êdî berdest nîne."
+  },
+  "settings": {
+    "title": "Mîheng",
+    "appearance": "Dîmen",
+    "theme": { "system": "Pergal", "light": "Ronî", "dark": "Tarî" },
+    "language": "Ziman",
+    "notifications": "Agahdarî",
+    "privacy": "Nepenî",
+    "blockedUsers": "Bikarhênerên astengkirî",
+    "support": "Piştgirî",
+    "about": "Derbarê"
+  }
+}

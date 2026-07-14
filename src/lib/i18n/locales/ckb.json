@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "یونیهەب",
+    "tagline": "هەموو ئەوەی خوێندکاری زانکۆ پێویستی پێیەتی لە یەک ئەپدا.",
+    "continue": "بەردەوامبوون",
+    "skip": "بازدان",
+    "save": "پاشەکەوتکردن",
+    "cancel": "هەڵوەشاندنەوە",
+    "done": "تەواو",
+    "retry": "دووبارە هەوڵبدەوە",
+    "search": "گەڕان",
+    "seeAll": "هەموو ببینە",
+    "loading": "باردەکرێت…",
+    "offline": "ئۆفلاینیت — ناوەڕۆکی پاشەکەوتکراو پیشان دەدرێت",
+    "comingSoon": "بەم زووانە"
+  },
+  "tabs": {
+    "home": "سەرەکی",
+    "community": "کۆمەڵگە",
+    "library": "کتێبخانە",
+    "chats": "گفتوگۆکان",
+    "profile": "پرۆفایل"
+  },
+  "auth": {
+    "welcomeTitle": "کەمپەسەکەت، لە گیرفانتدا",
+    "login": "چوونەژوورەوە",
+    "register": "دروستکردنی هەژمار",
+    "continueWithGoogle": "بەردەوامبوون بە گووگڵ",
+    "continueWithApple": "بەردەوامبوون بە ئەپڵ",
+    "continueAsGuest": "بەردەوامبوون وەک میوان",
+    "email": "ئیمەیڵ",
+    "password": "وشەی نهێنی",
+    "fullName": "ناوی تەواو",
+    "forgotPassword": "وشەی نهێنیت لەبیرچووە؟",
+    "verifyEmailTitle": "ئیمەیڵەکەت بپشکنە",
+    "verifyEmailBody": "کۆدی ٦ ژمارەییمان نارد بۆ {{email}}",
+    "resendCode": "دووبارە ناردنی کۆد",
+    "guestGateTitle": "هەژمارەکەت دروست بکە",
+    "guestGateBody": "خۆت تۆمار بکە بۆ بڵاوکردنەوە، گفتوگۆ و بەکارهێنانی یاریدەدەری زیرەک."
+  },
+  "onboarding": {
+    "chooseUniversity": "زانکۆکەت هەڵبژێرە",
+    "chooseDepartment": "بەشەکەت هەڵبژێرە",
+    "chooseInterests": "حەزت لە چییە؟",
+    "interestsHint": "لانیکەم ٣ هەڵبژێرە",
+    "addPhoto": "وێنەی پرۆفایل زیاد بکە",
+    "notificationsTitle": "ئاگادار بە",
+    "notificationsBody": "ئاگاداری وەڵامەکان، ڕووداوەکان و زنجیرەکەت ببە."
+  },
+  "home": {
+    "greetingMorning": "بەیانیت باش، {{name}}",
+    "greetingAfternoon": "نیوەڕۆت باش، {{name}}",
+    "greetingEvening": "ئێوارەت باش، {{name}}",
+    "continueStudying": "بەردەوامبوون لە خوێندن",
+    "upcomingEvents": "ڕووداوە داهاتووەکان",
+    "recentNotes": "نۆتە نوێیەکان",
+    "fromCommunity": "لە کۆمەڵگەکانت",
+    "dayStreak": "زنجیرەی {{count}} ڕۆژ"
+  },
+  "errors": {
+    "generic": "هەڵەیەک ڕوویدا",
+    "network": "پەیوەندی نییە. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵبدەوە.",
+    "notFound": "ئەم ناوەڕۆکە ئیتر بەردەست نییە."
+  },
+  "settings": {
+    "title": "ڕێکخستنەکان",
+    "appearance": "ڕووکار",
+    "theme": { "system": "سیستەم", "light": "ڕووناک", "dark": "تاریک" },
+    "language": "زمان",
+    "notifications": "ئاگادارکردنەوەکان",
+    "privacy": "تایبەتمەندی",
+    "blockedUsers": "بەکارهێنەرە بلۆککراوەکان",
+    "support": "پشتگیری",
+    "about": "دەربارە"
+  }
+}
