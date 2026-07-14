@@ -8,9 +8,11 @@
     "scheme": "unihub",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.unihub.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.unihub.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -28,14 +30,21 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#6C63FF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
       ],
       "expo-secure-store",
       "expo-localization",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "UniHub uses your photos to set a profile picture and share images.",
+          "cameraPermission": "UniHub uses the camera to take a profile picture and share photos."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
