@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Localization from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -64,10 +65,32 @@ export function syncRtl(language: AppLanguage): boolean {
   return false;
 }
 
+const LANGUAGE_STORAGE_KEY = 'unihub.language';
+
 export async function changeLanguage(language: AppLanguage): Promise<{ needsReload: boolean }> {
   await i18n.changeLanguage(language);
+  await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   const needsReload = syncRtl(language);
   return { needsReload };
+}
+
+/**
+ * Applies the user's persisted language after boot (storage is async, so init
+ * starts from device locale and this corrects it). Called once from the root layout.
+ */
+export async function restorePersistedLanguage(): Promise<void> {
+  const stored = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
+  if (stored && SUPPORTED_LANGUAGES.includes(stored as AppLanguage) && stored !== i18n.language) {
+    await i18n.changeLanguage(stored);
+    syncRtl(stored as AppLanguage);
+  }
+}
+
+/** Resolves a jsonb i18n map ({"en": …, "ckb": …}) to the active language, falling back to English. */
+export function pickLocalized(map: Record<string, string> | null | undefined): string {
+  if (!map) return '';
+  const lang = (i18n.language as AppLanguage) ?? 'en';
+  return map[lang] ?? map.en ?? Object.values(map)[0] ?? '';
 }
 
 export default i18n;

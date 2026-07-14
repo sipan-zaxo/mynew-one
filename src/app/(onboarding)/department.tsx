@@ -1,10 +1,3 @@
-import { KeyRound } from 'lucide-react-native';
+import { DepartmentScreen } from '@/features/onboarding';
 
-import { PlaceholderScreen } from '@/shared/components/feedback/PlaceholderScreen';
-import { moduleAccents } from '@/theme';
-
-export default function DepartmentScreen() {
-  return (
-    <PlaceholderScreen title="Choose department" icon={KeyRound} accent={moduleAccents.ai} phase="Phase 1" />
-  );
-}
+export default DepartmentScreen;

@@ -1,10 +1,3 @@
-import { KeyRound } from 'lucide-react-native';
+import { UniversityScreen } from '@/features/onboarding';
 
-import { PlaceholderScreen } from '@/shared/components/feedback/PlaceholderScreen';
-import { moduleAccents } from '@/theme';
-
-export default function UniversityScreen() {
-  return (
-    <PlaceholderScreen title="Choose university" icon={KeyRound} accent={moduleAccents.ai} phase="Phase 1" />
-  );
-}
+export default UniversityScreen;

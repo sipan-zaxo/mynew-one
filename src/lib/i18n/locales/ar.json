@@ -32,18 +32,37 @@
     "password": "كلمة المرور",
     "fullName": "الاسم الكامل",
     "forgotPassword": "نسيت كلمة المرور؟",
+    "forgotHint": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.",
+    "sendResetLink": "إرسال رابط إعادة التعيين",
+    "resetSentTitle": "تحقق من بريدك",
+    "resetSentBody": "أرسلنا رابط إعادة تعيين كلمة المرور إلى {{email}}",
     "verifyEmailTitle": "تحقق من بريدك",
     "verifyEmailBody": "أرسلنا رمزاً من 6 أرقام إلى {{email}}",
+    "verify": "تحقق",
     "resendCode": "إعادة إرسال الرمز",
+    "resendIn": "إعادة الإرسال بعد {{seconds}} ثانية",
+    "codeResent": "تم إرسال رمز جديد",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
     "guestGateTitle": "أنشئ حسابك",
     "guestGateBody": "سجّل لتتمكن من النشر والمحادثة واستخدام المساعد الذكي."
   },
   "onboarding": {
     "chooseUniversity": "اختر جامعتك",
     "chooseDepartment": "اختر قسمك",
+    "college": "الكلية",
+    "department": "القسم",
+    "stage": "المرحلة",
+    "stageN": "المرحلة {{n}}",
+    "noCollegesYet": "لا توجد كليات مسجلة لهذه الجامعة بعد.",
     "chooseInterests": "ما هي اهتماماتك؟",
     "interestsHint": "اختر 3 على الأقل",
+    "pickMore": "اختر {{count}} أخرى",
+    "selectedCount": "تم اختيار {{count}}",
     "addPhoto": "أضف صورة شخصية",
+    "gallery": "المعرض",
+    "camera": "الكاميرا",
+    "photoHint": "رائع! اضغط على الصورة لتغييرها.",
     "notificationsTitle": "ابقَ على اطلاع",
     "notificationsBody": "احصل على إشعارات بالردود والفعاليات وسلسلة أيامك."
   },
@@ -57,20 +76,44 @@
     "fromCommunity": "من مجتمعاتك",
     "dayStreak": "سلسلة {{count}} يوم"
   },
+  "profile": {
+    "edit": "تعديل الملف الشخصي",
+    "bio": "نبذة",
+    "saved": "تم تحديث الملف الشخصي",
+    "level": "المستوى",
+    "levelN": "مستوى {{n}}",
+    "streak": "السلسلة"
+  },
   "errors": {
     "generic": "حدث خطأ ما",
     "network": "لا يوجد اتصال. تحقق من الإنترنت وحاول مجدداً.",
-    "notFound": "هذا المحتوى لم يعد متاحاً."
+    "notFound": "هذا المحتوى لم يعد متاحاً.",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "emailTaken": "يوجد حساب بهذا البريد الإلكتروني بالفعل",
+    "weakPassword": "كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل",
+    "otpInvalid": "الرمز غير صالح أو منتهي الصلاحية",
+    "rateLimited": "محاولات كثيرة — حاول مجدداً بعد قليل"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "email": "أدخل بريداً إلكترونياً صالحاً",
+    "passwordMin": "8 أحرف على الأقل",
+    "nameMin": "الاسم قصير جداً",
+    "nameMax": "الاسم طويل جداً",
+    "bioMax": "النبذة يجب ألا تتجاوز 300 حرف"
   },
   "settings": {
     "title": "الإعدادات",
     "appearance": "المظهر",
     "theme": { "system": "النظام", "light": "فاتح", "dark": "داكن" },
     "language": "اللغة",
+    "restartForRtl": "أعد تشغيل التطبيق لتطبيق اتجاه الواجهة الجديد",
     "notifications": "الإشعارات",
     "privacy": "الخصوصية",
     "blockedUsers": "المستخدمون المحظورون",
     "support": "الدعم",
-    "about": "حول"
+    "about": "حول",
+    "signOut": "تسجيل الخروج",
+    "exitGuest": "الخروج من وضع الضيف"
   }
 }

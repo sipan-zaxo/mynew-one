@@ -32,18 +32,37 @@
     "password": "Şîfre",
     "fullName": "Navê tevahî",
     "forgotPassword": "Şîfre ji bîr kir?",
+    "forgotHint": "E-nameya xwe binivîse û em ê lînka veavakirinê bişînin.",
+    "sendResetLink": "Lînka veavakirinê bişîne",
+    "resetSentTitle": "E-nameya xwe kontrol bike",
+    "resetSentBody": "Me lînka veavakirina şîfreyê şand bo {{email}}",
     "verifyEmailTitle": "E-nameya xwe kontrol bike",
     "verifyEmailBody": "Me kodek 6-hejmarî şand bo {{email}}",
+    "verify": "Piştrast bike",
     "resendCode": "Kodê dîsa bişîne",
+    "resendIn": "Dîsa şandin piştî {{seconds}} çirkeyan",
+    "codeResent": "Kodek nû hat şandin",
+    "noAccount": "Hesabê te tune?",
+    "haveAccount": "Jixwe hesabê te heye?",
     "guestGateTitle": "Hesabê xwe çêke",
     "guestGateBody": "Tomar bibe ji bo parvekirin, axaftin û bikaranîna alîkarê zîrek."
   },
   "onboarding": {
     "chooseUniversity": "Zanîngeha xwe hilbijêre",
     "chooseDepartment": "Beşa xwe hilbijêre",
+    "college": "Kolêj",
+    "department": "Beş",
+    "stage": "Qonax",
+    "stageN": "Qonaxa {{n}}",
+    "noCollegesYet": "Ji bo vê zanîngehê hîn tu kolêj nehatine tomarkirin.",
     "chooseInterests": "Tu ji çi hez dikî?",
     "interestsHint": "Herî kêm 3 hilbijêre",
+    "pickMore": "{{count}} din hilbijêre",
+    "selectedCount": "{{count}} hatine hilbijartin",
     "addPhoto": "Wêneyê profîlê zêde bike",
+    "gallery": "Galerî",
+    "camera": "Kamera",
+    "photoHint": "Xweş e! Ji bo guhertinê li wêneyê bide.",
     "notificationsTitle": "Agahdar bimîne",
     "notificationsBody": "Agahdariyên bersivan, bûyeran û zincîra xwe bistîne."
   },
@@ -57,20 +76,44 @@
     "fromCommunity": "Ji civakên te",
     "dayStreak": "Zincîra {{count}} rojan"
   },
+  "profile": {
+    "edit": "Profîlê biguherîne",
+    "bio": "Derbarê",
+    "saved": "Profîl hat nûkirin",
+    "level": "Ast",
+    "levelN": "Asta {{n}}",
+    "streak": "Zincîr"
+  },
   "errors": {
     "generic": "Çewtiyek çêbû",
     "network": "Girêdan tune. Înterneta xwe kontrol bike û dîsa biceribîne.",
-    "notFound": "Ev naverok êdî berdest nîne."
+    "notFound": "Ev naverok êdî berdest nîne.",
+    "invalidCredentials": "E-name an şîfre çewt e",
+    "emailTaken": "Hesabek bi vê e-nameyê jixwe heye",
+    "weakPassword": "Şîfre qels e — herî kêm 8 tîpan bi kar bîne",
+    "otpInvalid": "Kod çewt e an demborî ye",
+    "rateLimited": "Hewldanên pir zêde — piştî demekê dîsa biceribîne"
+  },
+  "validation": {
+    "required": "Ev qad pêwîst e",
+    "email": "E-nameyek derbasdar binivîse",
+    "passwordMin": "Herî kêm 8 tîp",
+    "nameMin": "Nav pir kurt e",
+    "nameMax": "Nav pir dirêj e",
+    "bioMax": "Derbarê divê herî zêde 300 tîp be"
   },
   "settings": {
     "title": "Mîheng",
     "appearance": "Dîmen",
     "theme": { "system": "Pergal", "light": "Ronî", "dark": "Tarî" },
     "language": "Ziman",
+    "restartForRtl": "Ji bo sepandina arasteya nû sepanê ji nû ve veke",
     "notifications": "Agahdarî",
     "privacy": "Nepenî",
     "blockedUsers": "Bikarhênerên astengkirî",
     "support": "Piştgirî",
-    "about": "Derbarê"
+    "about": "Derbarê",
+    "signOut": "Derkeve",
+    "exitGuest": "Ji moda mêvan derkeve"
   }
 }

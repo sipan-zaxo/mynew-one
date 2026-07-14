@@ -1,0 +1,16 @@
+/**
+ * Single query-key factory — no string-literal keys anywhere else in the app.
+ * Grows one namespace per feature as phases land (docs/02-architecture.md §3).
+ */
+export const qk = {
+  academic: {
+    universities: ['academic', 'universities'] as const,
+    colleges: (universityId: string) => ['academic', 'colleges', universityId] as const,
+    departments: (collegeId: string) => ['academic', 'departments', collegeId] as const,
+    interests: ['academic', 'interests'] as const,
+  },
+  profile: {
+    me: ['profile', 'me'] as const,
+    byUsername: (username: string) => ['profile', 'byUsername', username] as const,
+  },
+} as const;

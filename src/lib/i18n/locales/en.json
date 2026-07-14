@@ -32,18 +32,37 @@
     "password": "Password",
     "fullName": "Full name",
     "forgotPassword": "Forgot password?",
+    "forgotHint": "Enter your email and we'll send you a reset link.",
+    "sendResetLink": "Send reset link",
+    "resetSentTitle": "Check your inbox",
+    "resetSentBody": "We sent a password reset link to {{email}}",
     "verifyEmailTitle": "Check your inbox",
     "verifyEmailBody": "We sent a 6-digit code to {{email}}",
+    "verify": "Verify",
     "resendCode": "Resend code",
+    "resendIn": "Resend in {{seconds}}s",
+    "codeResent": "A new code is on its way",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
     "guestGateTitle": "Create your account",
     "guestGateBody": "Sign up to post, chat, and use the AI assistant."
   },
   "onboarding": {
     "chooseUniversity": "Choose your university",
     "chooseDepartment": "Choose your department",
+    "college": "College",
+    "department": "Department",
+    "stage": "Stage",
+    "stageN": "Stage {{n}}",
+    "noCollegesYet": "No colleges listed yet for this university.",
     "chooseInterests": "What are you into?",
     "interestsHint": "Pick at least 3",
+    "pickMore": "Pick {{count}} more",
+    "selectedCount": "{{count}} selected",
     "addPhoto": "Add a profile photo",
+    "gallery": "Gallery",
+    "camera": "Camera",
+    "photoHint": "Looking good! Tap the photo to change it.",
     "notificationsTitle": "Stay in the loop",
     "notificationsBody": "Get notified about replies, events, and your streak."
   },
@@ -57,20 +76,44 @@
     "fromCommunity": "From your communities",
     "dayStreak": "{{count}}-day streak"
   },
+  "profile": {
+    "edit": "Edit profile",
+    "bio": "Bio",
+    "saved": "Profile updated",
+    "level": "Level",
+    "levelN": "Lv {{n}}",
+    "streak": "Streak"
+  },
   "errors": {
     "generic": "Something went wrong",
     "network": "No connection. Check your internet and try again.",
-    "notFound": "This content isn't available anymore."
+    "notFound": "This content isn't available anymore.",
+    "invalidCredentials": "Wrong email or password",
+    "emailTaken": "An account with this email already exists",
+    "weakPassword": "Password is too weak — use at least 8 characters",
+    "otpInvalid": "That code is invalid or expired",
+    "rateLimited": "Too many attempts — try again in a bit"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "passwordMin": "At least 8 characters",
+    "nameMin": "Name is too short",
+    "nameMax": "Name is too long",
+    "bioMax": "Bio can be at most 300 characters"
   },
   "settings": {
     "title": "Settings",
     "appearance": "Appearance",
     "theme": { "system": "System", "light": "Light", "dark": "Dark" },
     "language": "Language",
+    "restartForRtl": "Restart the app to apply the new layout direction",
     "notifications": "Notifications",
     "privacy": "Privacy",
     "blockedUsers": "Blocked users",
     "support": "Support",
-    "about": "About"
+    "about": "About",
+    "signOut": "Sign out",
+    "exitGuest": "Exit guest mode"
   }
 }
