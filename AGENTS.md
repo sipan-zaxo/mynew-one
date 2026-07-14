@@ -2,7 +2,7 @@
 
 Super-app for university students (Iraq & Kurdistan launch). Full planning package in `docs/` — **read the relevant doc before building a feature**; they are the source of truth for schema, design tokens, screens, and phase order.
 
-This project uses Expo SDK 57 — consult the versioned docs at https://docs.expo.dev/versions/v57.0.0/ for API details rather than older knowledge.
+This project uses Expo SDK 54 (downgraded from 57 to match the user's Expo Go) — consult the versioned docs at https://docs.expo.dev/versions/v54.0.0/ for API details rather than older knowledge.
 
 ## Commands
 
@@ -35,4 +35,4 @@ This project uses Expo SDK 57 — consult the versioned docs at https://docs.exp
 - i18n: all user-facing strings through `t()` with keys in all four locales (`en`, `ckb`, `kmr`, `ar`).
 - Path alias `@/*` → `src/*`.
 - Secrets: only `EXPO_PUBLIC_*` vars may appear in client code; CI fails on `sk-`/`service_role` patterns in `src/`.
-- Reanimated shared-value writes trip `react-hooks/immutability` — keep them in event handlers/effects with a targeted eslint-disable comment.
+- Reanimated shared-value writes belong in event handlers/effects, never in render.

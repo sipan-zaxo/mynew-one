@@ -10,7 +10,7 @@ The complete planning package lives in [`docs/`](docs/README.md) — product spe
 
 ## Stack
 
-Expo SDK 57 · TypeScript (strict) · Expo Router · React Query · Zustand · React Hook Form + Zod · Reanimated 4 · FlashList · NativeWind — Supabase (Postgres + RLS, Auth, Storage, Realtime, Edge Functions, pgvector) — OpenAI.
+Expo SDK 54 · TypeScript (strict) · Expo Router · React Query · Zustand · React Hook Form + Zod · Reanimated 4 · FlashList · NativeWind — Supabase (Postgres + RLS, Auth, Storage, Realtime, Edge Functions, pgvector) — OpenAI.
 
 ## Getting started
 

@@ -42,14 +42,10 @@ export function PressableScale({
       accessibilityRole="button"
       disabled={disabled}
       onPressIn={(e) => {
-        // Reanimated shared values are mutated by design; the compiler-aware
-        // immutability rule doesn't model them.
-        // eslint-disable-next-line react-hooks/immutability
         scale.value = withTiming(pressScale, { duration: motion.duration.fast });
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        // eslint-disable-next-line react-hooks/immutability
         scale.value = withSpring(1, motion.spring.standard);
         onPressOut?.(e);
       }}
