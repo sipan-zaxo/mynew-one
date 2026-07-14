@@ -6,5 +6,6 @@ export { Chip, type ChipProps } from './Chip';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { Input, type InputProps } from './Input';
 export { PressableScale, type PressableScaleProps } from './PressableScale';
+export { RatingStars, type RatingStarsProps } from './RatingStars';
 export { Skeleton, SkeletonRow, type SkeletonProps } from './Skeleton';
 export { Text, type TextProps } from './Text';

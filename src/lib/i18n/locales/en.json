@@ -76,6 +76,46 @@
     "fromCommunity": "From your communities",
     "dayStreak": "{{count}}-day streak"
   },
+  "library": {
+    "all": "All",
+    "types": {
+      "book": "Book",
+      "slides": "Slides",
+      "research": "Research",
+      "lab_manual": "Lab manual",
+      "note": "Note",
+      "past_exam": "Past exam"
+    },
+    "sort": {
+      "newest": "Newest",
+      "top_rated": "Top rated",
+      "most_downloaded": "Most downloaded"
+    },
+    "searchPlaceholder": "Search books, notes, past exams…",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Be the first to share materials with your department.",
+    "upload": "Upload",
+    "uploadHint": "Share notes, slides, or past exams with other students",
+    "pickFile": "Choose a file",
+    "maxSize": "max 50 MB",
+    "fileTooLarge": "File is too large (max 50 MB)",
+    "type": "Type",
+    "titleLabel": "Title",
+    "descriptionLabel": "Description (optional)",
+    "yearLabel": "Exam year",
+    "publish": "Publish",
+    "uploaded": "Uploaded — thank you for contributing!",
+    "open": "Open",
+    "save": "Save",
+    "downloads": "{{count}} downloads",
+    "rateThis": "Rate this resource",
+    "yourRating": "Your rating",
+    "rated": "Rating saved",
+    "comments": "Comments",
+    "commentPlaceholder": "Write a comment…",
+    "send": "Send",
+    "noComments": "No comments yet — start the discussion."
+  },
   "profile": {
     "edit": "Edit profile",
     "bio": "Bio",
@@ -100,7 +140,11 @@
     "passwordMin": "At least 8 characters",
     "nameMin": "Name is too short",
     "nameMax": "Name is too long",
-    "bioMax": "Bio can be at most 300 characters"
+    "bioMax": "Bio can be at most 300 characters",
+    "titleMin": "Title is too short",
+    "titleMax": "Title is too long",
+    "descriptionMax": "Description is too long",
+    "year": "Enter a valid year"
   },
   "settings": {
     "title": "Settings",

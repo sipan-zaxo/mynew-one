@@ -76,6 +76,46 @@
     "fromCommunity": "من مجتمعاتك",
     "dayStreak": "سلسلة {{count}} يوم"
   },
+  "library": {
+    "all": "الكل",
+    "types": {
+      "book": "كتاب",
+      "slides": "شرائح",
+      "research": "بحث",
+      "lab_manual": "دليل مختبر",
+      "note": "ملاحظة",
+      "past_exam": "امتحان سابق"
+    },
+    "sort": {
+      "newest": "الأحدث",
+      "top_rated": "الأعلى تقييماً",
+      "most_downloaded": "الأكثر تحميلاً"
+    },
+    "searchPlaceholder": "ابحث عن كتب، ملاحظات، امتحانات سابقة…",
+    "emptyTitle": "لا يوجد شيء بعد",
+    "emptyBody": "كن أول من يشارك المواد مع قسمك.",
+    "upload": "رفع",
+    "uploadHint": "شارك الملاحظات أو الشرائح أو الامتحانات السابقة مع الطلاب",
+    "pickFile": "اختر ملفاً",
+    "maxSize": "الحد الأقصى 50 م.ب",
+    "fileTooLarge": "الملف كبير جداً (الحد الأقصى 50 م.ب)",
+    "type": "النوع",
+    "titleLabel": "العنوان",
+    "descriptionLabel": "الوصف (اختياري)",
+    "yearLabel": "سنة الامتحان",
+    "publish": "نشر",
+    "uploaded": "تم الرفع — شكراً لمساهمتك!",
+    "open": "فتح",
+    "save": "حفظ",
+    "downloads": "{{count}} تحميل",
+    "rateThis": "قيّم هذا المصدر",
+    "yourRating": "تقييمك",
+    "rated": "تم حفظ التقييم",
+    "comments": "التعليقات",
+    "commentPlaceholder": "اكتب تعليقاً…",
+    "send": "إرسال",
+    "noComments": "لا توجد تعليقات بعد — ابدأ النقاش."
+  },
   "profile": {
     "edit": "تعديل الملف الشخصي",
     "bio": "نبذة",
@@ -100,7 +140,11 @@
     "passwordMin": "8 أحرف على الأقل",
     "nameMin": "الاسم قصير جداً",
     "nameMax": "الاسم طويل جداً",
-    "bioMax": "النبذة يجب ألا تتجاوز 300 حرف"
+    "bioMax": "النبذة يجب ألا تتجاوز 300 حرف",
+    "titleMin": "العنوان قصير جداً",
+    "titleMax": "العنوان طويل جداً",
+    "descriptionMax": "الوصف طويل جداً",
+    "year": "أدخل سنة صحيحة"
   },
   "settings": {
     "title": "الإعدادات",

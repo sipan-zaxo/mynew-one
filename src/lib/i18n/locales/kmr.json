@@ -76,6 +76,46 @@
     "fromCommunity": "Ji civakên te",
     "dayStreak": "Zincîra {{count}} rojan"
   },
+  "library": {
+    "all": "Hemû",
+    "types": {
+      "book": "Pirtûk",
+      "slides": "Slayd",
+      "research": "Lêkolîn",
+      "lab_manual": "Rêbera laboratuwarê",
+      "note": "Not",
+      "past_exam": "Ezmûna berê"
+    },
+    "sort": {
+      "newest": "Nûtirîn",
+      "top_rated": "Bilindtirîn nirxandin",
+      "most_downloaded": "Herî zêde daxistin"
+    },
+    "searchPlaceholder": "Li pirtûk, not, ezmûnên berê bigere…",
+    "emptyTitle": "Hîn tiştek tune",
+    "emptyBody": "Bibe yekem kesê ku materyalan bi beşa xwe re parve dike.",
+    "upload": "Barkirin",
+    "uploadHint": "Not, slayd an ezmûnên berê bi xwendekaran re parve bike",
+    "pickFile": "Pelekê hilbijêre",
+    "maxSize": "herî zêde 50 MB",
+    "fileTooLarge": "Pel pir mezin e (herî zêde 50 MB)",
+    "type": "Cure",
+    "titleLabel": "Sernav",
+    "descriptionLabel": "Danasîn (vebijarkî)",
+    "yearLabel": "Sala ezmûnê",
+    "publish": "Biweşîne",
+    "uploaded": "Hat barkirin — spas ji bo beşdariya te!",
+    "open": "Veke",
+    "save": "Tomar bike",
+    "downloads": "{{count}} daxistin",
+    "rateThis": "Vê çavkaniyê binirxîne",
+    "yourRating": "Nirxandina te",
+    "rated": "Nirxandin hat tomarkirin",
+    "comments": "Şîrove",
+    "commentPlaceholder": "Şîroveyekê binivîse…",
+    "send": "Bişîne",
+    "noComments": "Hîn şîrove tune — gotûbêjê dest pê bike."
+  },
   "profile": {
     "edit": "Profîlê biguherîne",
     "bio": "Derbarê",
@@ -100,7 +140,11 @@
     "passwordMin": "Herî kêm 8 tîp",
     "nameMin": "Nav pir kurt e",
     "nameMax": "Nav pir dirêj e",
-    "bioMax": "Derbarê divê herî zêde 300 tîp be"
+    "bioMax": "Derbarê divê herî zêde 300 tîp be",
+    "titleMin": "Sernav pir kurt e",
+    "titleMax": "Sernav pir dirêj e",
+    "descriptionMax": "Danasîn pir dirêj e",
+    "year": "Saleke derbasdar binivîse"
   },
   "settings": {
     "title": "Mîheng",

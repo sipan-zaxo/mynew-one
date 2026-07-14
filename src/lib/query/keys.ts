@@ -13,4 +13,10 @@ export const qk = {
     me: ['profile', 'me'] as const,
     byUsername: (username: string) => ['profile', 'byUsername', username] as const,
   },
+  library: {
+    all: ['library'] as const,
+    list: (filters: unknown) => ['library', 'list', filters] as const,
+    detail: (id: string) => ['library', 'detail', id] as const,
+    comments: (id: string) => ['library', 'comments', id] as const,
+  },
 } as const;
