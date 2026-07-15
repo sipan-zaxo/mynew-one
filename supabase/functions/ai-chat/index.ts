@@ -1,0 +1,231 @@
+// UniHub ai-chat — streaming chat relay (docs/07-ai-architecture.md)
+// Auth → quota → OpenAI stream → SSE relay → persist. The OpenAI key never
+// leaves this function. Deploy: npx supabase functions deploy ai-chat
+
+import { createClient } from 'jsr:@supabase/supabase-js@2';
+
+import { corsHeaders, corsPreflight, errorResponse } from '../_shared/cors.ts';
+
+const OPENAI_API_KEY = Deno.env.get('OPENAI_API_KEY') ?? '';
+const MODEL = Deno.env.get('AI_MODEL_CHAT') ?? 'gpt-4o-mini';
+const FREE_DAILY_MESSAGES = Number(Deno.env.get('AI_FREE_DAILY_MESSAGES') ?? '15');
+const MAX_OUTPUT_TOKENS = Number(Deno.env.get('AI_MAX_OUTPUT_TOKENS') ?? '2048');
+const HISTORY_TURNS = 12;
+
+const BASE_SYSTEM_PROMPT = `You are UniHub Study Assistant for university students in Iraq & Kurdistan.
+Answer in the user's language — mirror the language of their question (English, Sorani Kurdish, Kurmanji Kurdish, or Arabic).
+For math, show steps. For code, use fenced code blocks with the language tag.
+Be concise, warm, and exam-focused. Use markdown formatting.`;
+
+const MODE_PROMPTS: Record<string, string> = {
+  chat: '',
+  translate:
+    'Your task is translation between English, Kurdish (Sorani/Kurmanji), and Arabic. Translate faithfully, then briefly note any ambiguous terms.',
+  rewrite:
+    'Your task is rewriting text. Improve clarity, grammar, and tone while preserving meaning. Return the rewritten text first, then a short list of what changed.',
+  code: 'You are in programming-helper mode. Prefer complete, runnable examples with brief explanations. Point out bugs and better idioms.',
+  math: 'You are in math-solver mode. Solve step by step, numbering each step, and state the final answer clearly at the end.',
+  planner:
+    'You are in study-planner mode. Produce a realistic day-by-day study plan as a markdown table, with focused blocks of 25-50 minutes and breaks.',
+};
+
+interface ChatBody {
+  conversationId?: string;
+  message: string;
+  mode?: string;
+}
+
+Deno.serve(async (req) => {
+  const preflight = corsPreflight(req);
+  if (preflight) return preflight;
+
+  if (!OPENAI_API_KEY) {
+    return errorResponse('INTERNAL', 'OPENAI_API_KEY is not configured', 500);
+  }
+
+  // ── Auth ──────────────────────────────────────────────────────────────────
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const userClient = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_ANON_KEY')!,
+    { global: { headers: { Authorization: authHeader } } },
+  );
+  const {
+    data: { user },
+  } = await userClient.auth.getUser();
+  if (!user) return errorResponse('UNAUTHORIZED', 'Sign in required', 401);
+  if (user.is_anonymous) return errorResponse('FORBIDDEN', 'Guests cannot use the assistant', 403);
+
+  const admin = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+  );
+
+  // ── Input ─────────────────────────────────────────────────────────────────
+  let body: ChatBody;
+  try {
+    body = await req.json();
+  } catch {
+    return errorResponse('VALIDATION_FAILED', 'Invalid JSON body', 400);
+  }
+  const message = (body.message ?? '').trim();
+  const mode = body.mode && body.mode in MODE_PROMPTS ? body.mode : 'chat';
+  if (!message || message.length > 8000) {
+    return errorResponse('VALIDATION_FAILED', 'Message must be 1-8000 characters', 400);
+  }
+
+  // ── Quota (atomic upsert + check) ─────────────────────────────────────────
+  const { data: usage } = await admin
+    .from('ai_usage')
+    .upsert(
+      { user_id: user.id, day: new Date().toISOString().slice(0, 10) },
+      { onConflict: 'user_id,day', ignoreDuplicates: false },
+    )
+    .select('messages')
+    .single();
+  if ((usage?.messages ?? 0) >= FREE_DAILY_MESSAGES) {
+    return errorResponse('QUOTA_EXCEEDED', 'Daily message limit reached', 429);
+  }
+
+  // ── Conversation ──────────────────────────────────────────────────────────
+  let conversationId = body.conversationId ?? null;
+  if (conversationId) {
+    const { data: conv } = await admin
+      .from('ai_conversations')
+      .select('id, user_id')
+      .eq('id', conversationId)
+      .single();
+    if (!conv || conv.user_id !== user.id) {
+      return errorResponse('NOT_FOUND', 'Conversation not found', 404);
+    }
+  } else {
+    const { data: conv, error } = await admin
+      .from('ai_conversations')
+      .insert({
+        user_id: user.id,
+        mode,
+        title: message.slice(0, 60) + (message.length > 60 ? '…' : ''),
+      })
+      .select('id')
+      .single();
+    if (error || !conv) return errorResponse('INTERNAL', 'Could not create conversation', 500);
+    conversationId = conv.id;
+  }
+
+  // ── Context ───────────────────────────────────────────────────────────────
+  const { data: history } = await admin
+    .from('ai_messages')
+    .select('role, content')
+    .eq('conversation_id', conversationId)
+    .order('created_at', { ascending: false })
+    .limit(HISTORY_TURNS);
+
+  const systemPrompt = MODE_PROMPTS[mode]
+    ? `${BASE_SYSTEM_PROMPT}\n\n${MODE_PROMPTS[mode]}`
+    : BASE_SYSTEM_PROMPT;
+
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    ...(history ?? []).reverse(),
+    { role: 'user', content: message },
+  ];
+
+  await admin.from('ai_messages').insert({
+    conversation_id: conversationId,
+    user_id: user.id,
+    role: 'user',
+    content: message,
+  });
+
+  // ── OpenAI stream → SSE relay ─────────────────────────────────────────────
+  const openaiRes = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${OPENAI_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages,
+      stream: true,
+      max_tokens: MAX_OUTPUT_TOKENS,
+    }),
+  });
+
+  if (!openaiRes.ok || !openaiRes.body) {
+    const status = openaiRes.status === 429 ? 429 : 502;
+    return errorResponse(
+      status === 429 ? 'RATE_LIMITED' : 'INTERNAL',
+      'Model is unavailable right now',
+      status,
+    );
+  }
+
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  let assistantText = '';
+
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (event: Record<string, unknown>) =>
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+
+      send({ type: 'meta', conversationId });
+
+      const reader = openaiRes.body!.getReader();
+      let buffer = '';
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+          for (const line of lines) {
+            const data = line.trim().replace(/^data: ?/, '');
+            if (!data || data === '[DONE]') continue;
+            try {
+              const parsed = JSON.parse(data);
+              const token = parsed.choices?.[0]?.delta?.content;
+              if (token) {
+                assistantText += token;
+                send({ type: 'token', content: token });
+              }
+            } catch {
+              // partial JSON split across chunks — handled by buffer carry-over
+            }
+          }
+        }
+      } catch {
+        send({ type: 'error', code: 'INTERNAL' });
+      }
+
+      // Persist the assistant turn + bump usage, even on partial output.
+      if (assistantText) {
+        await admin.from('ai_messages').insert({
+          conversation_id: conversationId,
+          user_id: user.id,
+          role: 'assistant',
+          content: assistantText,
+        });
+        await admin
+          .from('ai_conversations')
+          .update({ last_message_at: new Date().toISOString() })
+          .eq('id', conversationId);
+      }
+      await admin.rpc('increment_ai_usage', { p_user: user.id });
+
+      send({ type: 'done' });
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      ...corsHeaders,
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+    },
+  });
+});

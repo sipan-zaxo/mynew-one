@@ -36,8 +36,26 @@ Supabase's built-in email service always sends the **default link-style template
 3. Complete onboarding (photo upload exercises the `avatars` bucket) → land on Home.
 4. Settings → switch theme and language; sign out; "Continue as guest" → tabs open in guest mode.
 
+## 4. Phase 3 — AI Assistant (Edge Function)
+
+The AI chat requires two one-time steps that only the project owner can do:
+
+```bash
+# 1. Apply migration 00007 (paste supabase/migrations/00007_ai_chat.sql in the
+#    SQL Editor, or run the full combined-setup.sql on a fresh project)
+
+# 2. Authenticate the CLI (opens browser) and deploy the function
+npx supabase login
+npx supabase functions deploy ai-chat --project-ref rtgbtrjpbbvruphvyrgt
+
+# 3. Set the OpenAI key as a function secret (never goes in the app)
+npx supabase secrets set OPENAI_API_KEY=sk-... --project-ref rtgbtrjpbbvruphvyrgt
+```
+
+Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gpt-4o-mini`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_MAX_OUTPUT_TOKENS` (default 2048).
+
 ## Later phases will add
 
-- `resources` bucket + moderation pipeline (Phase 2)
-- Edge Functions + `OPENAI_API_KEY` secret (Phase 3)
+- Moderation pipeline + resource publish queue (flips resources.status default to 'pending')
+- RAG document upload (pgvector tables + embed function)
 - Realtime + push credentials (Phase 4)

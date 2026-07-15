@@ -23,4 +23,9 @@ export const qk = {
     myUploads: ['library', 'myUploads'] as const,
     recent: (departmentId: string | null) => ['library', 'recent', departmentId] as const,
   },
+  ai: {
+    conversations: ['ai', 'conversations'] as const,
+    messages: (conversationId: string) => ['ai', 'messages', conversationId] as const,
+    usage: ['ai', 'usage'] as const,
+  },
 } as const;

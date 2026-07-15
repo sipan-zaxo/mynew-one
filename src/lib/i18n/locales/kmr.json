@@ -87,6 +87,32 @@
       "focus": "Bal"
     }
   },
+  "ai": {
+    "title": "Alîkarê Zîrek",
+    "subtitle": "Hevalê xwendina te — her tiştî bipirse",
+    "newChat": "Axaftina nû",
+    "usageToday": "{{used}}/{{limit}} peyam îro",
+    "modesTitle": "Amûr",
+    "modes": {
+      "translate": "Werger",
+      "rewrite": "Ji nû ve nivîsandin",
+      "code": "Alîkariya kodê",
+      "math": "Çareseriya matematîkê",
+      "planner": "Plana xwendinê"
+    },
+    "promptsTitle": "Biceribîne bipirsî",
+    "prompts": {
+      "explain": "Cudahiya di navbera mitosis û meiosis de wek ji xwendekarekî sala yekem re rave bike",
+      "quiz": "5 pirsên bilez bide min ji bo ceribandina zanîna min a bingehên teoriya dorpêçê",
+      "plan": "Ji bo ezmûna dawî ya anatomiyê planek xwendinê ya 7 rojan çêke, rojane 3 saet"
+    },
+    "recentTitle": "Axaftinên dawî",
+    "noConversations": "Hîn axaftin tune — axaftina xwe ya yekem dest pê bike.",
+    "emptyHint": "Pirsekê bike, paragrafekê bêxe ji bo kurtkirinê, an amûrekê hilbijêre.",
+    "composerPlaceholder": "Her tiştî bipirse…",
+    "stop": "Rawestîne",
+    "quotaExceeded": "Tu gihîştî sînorê belaş ê îro. Di nîvê şevê de nû dibe."
+  },
   "library": {
     "all": "Hemû",
     "types": {

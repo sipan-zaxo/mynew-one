@@ -87,6 +87,32 @@
       "focus": "Focus"
     }
   },
+  "ai": {
+    "title": "AI Assistant",
+    "subtitle": "Your study companion — ask anything",
+    "newChat": "New chat",
+    "usageToday": "{{used}}/{{limit}} messages today",
+    "modesTitle": "Tools",
+    "modes": {
+      "translate": "Translate",
+      "rewrite": "Rewrite",
+      "code": "Code help",
+      "math": "Math solver",
+      "planner": "Study plan"
+    },
+    "promptsTitle": "Try asking",
+    "prompts": {
+      "explain": "Explain the difference between mitosis and meiosis like I'm a first-year student",
+      "quiz": "Give me 5 quick questions to test my knowledge of basic circuit theory",
+      "plan": "Make me a 7-day study plan for my anatomy final, 3 hours per day"
+    },
+    "recentTitle": "Recent chats",
+    "noConversations": "No conversations yet — start your first chat.",
+    "emptyHint": "Ask a question, paste a paragraph to summarize, or pick a tool from the AI home.",
+    "composerPlaceholder": "Ask anything…",
+    "stop": "Stop",
+    "quotaExceeded": "You've reached today's free limit. It resets at midnight."
+  },
   "library": {
     "all": "All",
     "types": {

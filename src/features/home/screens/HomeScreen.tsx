@@ -39,7 +39,7 @@ interface QuickAction {
 }
 
 const QUICK_ACTIONS: QuickAction[] = [
-  { icon: Bot, labelKey: 'home.actions.ai', accent: moduleAccents.ai },
+  { icon: Bot, labelKey: 'home.actions.ai', accent: moduleAccents.ai, route: '/ai' },
   { icon: Library, labelKey: 'tabs.library', accent: moduleAccents.library, route: '/library' },
   { icon: ShoppingBag, labelKey: 'home.actions.marketplace', accent: moduleAccents.marketplace },
   { icon: Briefcase, labelKey: 'home.actions.jobs', accent: moduleAccents.jobs },
