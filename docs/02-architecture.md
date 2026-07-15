@@ -140,7 +140,7 @@ unihub/
 │   │   ├── ai-chat/  ai-generate/  embed-document/  process-upload/
 │   │   ├── grant-xp/  moderate-content/  sign-ticket/  verify-ticket/
 │   │   ├── send-push/  streak-cron/  digest-cron/  leaderboard-cron/
-│   │   └── _shared/              # cors.ts, auth.ts, openai.ts, rateLimit.ts
+│   │   └── _shared/              # cors.ts, auth.ts, gemini.ts, rateLimit.ts
 │   └── seed/                     # universities.sql, departments.sql, achievements.sql…
 │
 ├── assets/                       # fonts/ icons/ lottie/ sounds/ images/
@@ -207,7 +207,7 @@ Guest mode: authStore.isGuest = true, session = anonymous sign-in (Supabase anon
 ## 4. Cross-Cutting Concerns
 
 - **Deep linking:** `unihub://` + universal links `https://unihub.app/*` mapped 1:1 to Expo Router paths (post, listing, profile, event ticket, reset-password).
-- **Env/config:** `app.config.ts` reads `.env` (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_POSTHOG_KEY`); secrets (OpenAI key, service role) exist **only** in Edge Function env — never shipped in the app bundle.
+- **Env/config:** `app.config.ts` reads `.env` (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_POSTHOG_KEY`); secrets (Gemini key, service role) exist **only** in Edge Function env — never shipped in the app bundle.
 - **Type safety end-to-end:** `supabase gen types typescript` → `lib/supabase/types.gen.ts`; Zod schemas at every boundary (forms, Edge Function payloads, deep-link params).
 - **Testing:** Vitest for services/utils/mappers · React Native Testing Library for critical components · Maestro E2E flows (auth, post, AI chat happy paths) in CI.
 - **CI/CD:** EAS Build + EAS Update (OTA for JS-only changes), GitHub Actions: typecheck → lint → unit tests → preview build on PR; `supabase db push` gated by migration review.

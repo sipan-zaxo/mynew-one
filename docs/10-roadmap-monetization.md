@@ -15,7 +15,7 @@
 | | Free | Plus |
 |---|---|---|
 | AI messages/day | 15 | 200 |
-| AI model | gpt-4o-mini | gpt-4o on demand |
+| AI model | gemini-2.5-flash | gemini-2.5-pro on demand |
 | Doc uploads/day | 2 (≤30 pages) | 20 (≤150 pages) |
 | Mock exam generator | 1/week | Unlimited |
 | Streak freezes | earn via XP | 2 free/month |

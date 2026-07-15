@@ -82,7 +82,7 @@ All functions: JWT verification (except webhooks), Zod payload validation, CORS,
 POST /ai-chat                    → text/event-stream (SSE)
   { conversationId, message, attachments?: documentId[], mode? }
   Pipeline: quota check → moderation → RAG retrieval (if docs) →
-            OpenAI stream → persist both messages → usage upsert
+            Gemini stream → persist both messages → usage upsert
   SSE events: token · citation {docId,page} · usage · done · error
 
 POST /ai-generate                → JSON (long-running, 202 + poll or direct ≤60s)
@@ -107,7 +107,7 @@ POST /process-upload
   → for 'ai': invoke embed-document      → { ok, meta }
 
 POST /moderate-content            -- also called by DB webhook on posts/comments insert
-  { entityType, entityId }        → OpenAI moderation + keyword rules
+  { entityType, entityId }        → Gemini moderation + keyword rules
   → auto-remove + report row on flag; trusted users skip pre-checks
 ```
 

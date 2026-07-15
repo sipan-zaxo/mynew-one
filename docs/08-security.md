@@ -29,7 +29,7 @@ Defense-in-depth across five layers: client → transport → API → database �
 - SQLi: no dynamic SQL; PostgREST parameterization + typed RPC only.
 - XSS-equivalent: markdown rendered with an allowlist renderer (no raw HTML), links sanitized (`https?:` only), deep-link params validated against Zod route schemas.
 - File uploads: MIME + magic-byte sniffing in `process-upload`, size caps per bucket, images re-encoded to WebP (strips EXIF/GPS + kills polyglot payloads), PDFs parsed in sandboxed function.
-- UGC moderation pipeline: OpenAI moderation on posts/comments/AI inputs + keyword lists (KU/AR/EN) → auto-remove or `pending_review`; user reports → moderator queue; 3 upheld reports = auto-hide + review; repeat offenders → shadow-limit then ban table check in RLS.
+- UGC moderation pipeline: Gemini-based moderation on posts/comments/AI inputs + keyword lists (KU/AR/EN) → auto-remove or `pending_review`; user reports → moderator queue; 3 upheld reports = auto-hide + review; repeat offenders → shadow-limit then ban table check in RLS.
 - Blocking is bidirectional and enforced in RLS (profiles, DMs) — not just client-side filtering.
 
 ## 4. Privacy & Data Protection
@@ -55,7 +55,7 @@ Defense-in-depth across five layers: client → transport → API → database �
 - Per-user rate limiting (Upstash Redis or `rate_limits` table): ai-chat 20/min, uploads 10/hr, reports 20/day, DMs 60/min burst.
 - Idempotency keys on mutation functions (grant-xp, register-event) — retry-safe.
 - CORS locked to app origins; webhook endpoints verify Supabase webhook signature.
-- Secrets rotation runbook (OpenAI, HMAC ticket key — versioned `kid` in payload for rotation).
+- Secrets rotation runbook (Gemini, HMAC ticket key — versioned `kid` in payload for rotation).
 - Backups: Supabase PITR (7 days) + weekly logical dump to separate storage; restore drill each quarter.
 - Dependency hygiene: Renovate + `npm audit` CI gate; lockfile committed; Edge Functions pin Deno std versions.
 

@@ -48,11 +48,12 @@ The AI chat requires two one-time steps that only the project owner can do:
 npx supabase login
 npx supabase functions deploy ai-chat --project-ref rtgbtrjpbbvruphvyrgt
 
-# 3. Set the OpenAI key as a function secret (never goes in the app)
-npx supabase secrets set OPENAI_API_KEY=sk-... --project-ref rtgbtrjpbbvruphvyrgt
+# 3. Set the Gemini key as a function secret (never goes in the app).
+#    Get one free at https://aistudio.google.com → Get API key.
+npx supabase secrets set GEMINI_API_KEY=your-key-here --project-ref rtgbtrjpbbvruphvyrgt
 ```
 
-Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gpt-4o-mini`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_MAX_OUTPUT_TOKENS` (default 2048).
+Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gemini-2.5-flash`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_MAX_OUTPUT_TOKENS` (default 2048).
 
 ## Later phases will add
 

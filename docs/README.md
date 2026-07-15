@@ -31,7 +31,7 @@ Complete pre-implementation planning for UniHub. **No code is written until this
 
 ## Key Decisions at a Glance
 
-- **Stack:** Expo (latest SDK, New Architecture) · TypeScript strict · Expo Router · React Query + Zustand + RHF/Zod · Reanimated 3 · FlashList · NativeWind — Supabase (Postgres/RLS, Auth, Storage, Realtime, Edge Functions, pgvector) — OpenAI (gpt-4o-mini default, structured outputs, text-embedding-3-small).
+- **Stack:** Expo (latest SDK, New Architecture) · TypeScript strict · Expo Router · React Query + Zustand + RHF/Zod · Reanimated 3 · FlashList · NativeWind — Supabase (Postgres/RLS, Auth, Storage, Realtime, Edge Functions, pgvector) — Google Gemini (gemini-2.5-flash default, structured JSON output, gemini-embedding-001).
 - **Architecture:** feature-first Clean Architecture; repositories are the only data access; Edge Functions own every server-authoritative invariant (XP, quotas, moderation, tickets).
 - **Identity:** "UniHub Purple" `#6C63FF`, Inter + Rabar/Noto (RTL first-class), Lucide icons, glassmorphism in exactly 4 places, motion token system.
 - **Localization:** EN, Kurdish Sorani, Kurdish Kurmanji, Arabic from day 1 — full RTL.

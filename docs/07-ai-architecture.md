@@ -2,7 +2,9 @@
 
 > Deliverable covered: **15. AI Architecture** (RAG, embeddings, vector search, generation pipelines)
 
-**Principle:** the OpenAI key never touches the client. Every AI call flows through Edge Functions that authenticate, meter, moderate, retrieve, and stream.
+**Principle:** the Gemini key never touches the client. Every AI call flows through Edge Functions that authenticate, meter, moderate, retrieve, and stream.
+
+> Provider switched from OpenAI to **Google Gemini** (2026-07-16, user decision) — generous free tier, strong multilingual quality. The Edge-Function relay pattern is provider-agnostic; only the fetch call and model IDs changed.
 
 ---
 
@@ -17,18 +19,18 @@
    ├─ if conversation has documents:
    │    embed(query) ──▶ pgvector match_chunks() ──▶ top-k context + citations
    ▼
- OpenAI Chat Completions (stream) ──▶ SSE relay ──▶ app renders tokens
+ Gemini streamGenerateContent (SSE) ──▶ SSE relay ──▶ app renders tokens
    │
    └─ on done: persist ai_messages, update ai_usage, auto-title (first turn)
 
  Upload path:
  App ──▶ Storage (ai-uploads) ──▶ Edge Fn: process-upload
    ├─ PDF → pdf.js text per page          ├─ PPTX/DOCX → XML text extraction
-   ├─ image → GPT-4o vision OCR
+   ├─ image → Gemini vision OCR
    ▼
  chunker (≈800 tokens, 15% overlap, page-anchored)
    ▼
- Edge Fn: embed-document ──▶ text-embedding-3-small (batch 100)
+ Edge Fn: embed-document ──▶ gemini-embedding-001 @ 1536 dims (batched)
    ▼
  ai_chunks (vector(1536), user_id, page)  → status: ready → push notify
 ```
@@ -37,13 +39,13 @@
 
 | Task | Model | Why |
 |---|---|---|
-| Chat, explain, code, math | `gpt-4o-mini` default → `gpt-4o` for premium tier | cost/quality balance |
-| Summarize long docs | `gpt-4o-mini` (map-reduce over chunk groups) | 128k context, cheap |
-| Flashcards / MCQ / exam | `gpt-4o-mini` + **Structured Outputs** (JSON schema) | guaranteed parseable |
-| Image understanding / OCR | `gpt-4o-mini` vision | slides & handwriting |
-| Translate / rewrite | `gpt-4o-mini` | strong Kurdish/Arabic quality; custom glossary in system prompt |
-| Embeddings | `text-embedding-3-small` (1536) | 5× cheaper than large, adequate for per-user corpora |
-| Input moderation | `omni-moderation-latest` | free, multilingual |
+| Chat, explain, code, math | `gemini-2.5-flash` default → `gemini-2.5-pro` for premium tier | cost/quality balance |
+| Summarize long docs | `gemini-2.5-flash` (map-reduce over chunk groups) | 1M context, cheap |
+| Flashcards / MCQ / exam | `gemini-2.5-flash` + `responseSchema` (structured JSON output) | guaranteed parseable |
+| Image understanding / OCR | `gemini-2.5-flash` vision | slides & handwriting |
+| Translate / rewrite | `gemini-2.5-flash` | strong Kurdish/Arabic quality; custom glossary in system prompt |
+| Embeddings | `gemini-embedding-001` @ `outputDimensionality: 1536` | fits existing `vector(1536)` schema |
+| Input moderation | Gemini built-in `safetySettings` on the request | no separate call needed |
 
 Model IDs live in Edge Function env (`AI_MODEL_CHAT`, `AI_MODEL_PREMIUM`…) — upgradeable without app release.
 
@@ -87,26 +89,26 @@ All use Structured Outputs with strict JSON schemas:
 
 ## 5. Voice
 
-- **Input:** `expo-speech-recognition` (on-device, free, offline-capable) → text into composer; Whisper API fallback (`/transcribe`) for Kurdish where on-device fails.
-- **Output:** `expo-speech` TTS per assistant message (play/pause button); OpenAI TTS reserved for premium (natural voices) later.
+- **Input:** `expo-speech-recognition` (on-device, free, offline-capable) → text into composer; Gemini audio transcription fallback (`/transcribe`) for Kurdish where on-device fails.
+- **Output:** `expo-speech` TTS per assistant message (play/pause button); Gemini TTS reserved for premium (natural voices) later.
 
 ## 6. Quotas, Cost & Abuse Control
 
 | Tier | Messages/day | File uploads/day | Model |
 |---|---|---|---|
 | Guest | 0 (teaser screen) | 0 | — |
-| Free | 15 | 2 (≤30 pages each) | gpt-4o-mini |
-| Plus | 200 | 20 (≤150 pages) | gpt-4o on demand |
+| Free | 15 | 2 (≤30 pages each) | gemini-2.5-flash |
+| Plus | 200 | 20 (≤150 pages) | gemini-2.5-pro on demand |
 
-- Enforced in `ai-chat` via `ai_usage` upsert inside the request (atomic `increment … returning`), before the OpenAI call.
-- Per-message caps: input ≤ 4k tokens, output ≤ 2k (mini) / 4k (premium); `max_tokens` set server-side.
+- Enforced in `ai-chat` via `ai_usage` upsert inside the request (atomic `increment … returning`), before the Gemini call.
+- Per-message caps: input ≤ 4k tokens, output ≤ 2k (flash) / 4k (premium); `maxOutputTokens` set server-side.
 - Cost telemetry: tokens_in/out persisted per message → daily cost dashboard query; alert at $X/day via cron.
 - Prompt-injection hygiene: document text is wrapped in delimiters and the system prompt instructs the model to treat it as data; retrieved chunks never contain other users' data (RLS + explicit `p_user` filter).
-- Estimated unit cost at launch mix: ≈ $0.002/message (mini) → 15 free msgs/day ≈ $0.90/user/month worst-case, realistically < $0.15 with actual usage curves.
+- Estimated unit cost at launch mix: ≈ $0.001/message (flash) → 15 free msgs/day ≈ $0.45/user/month worst-case — and $0 while inside the Gemini API free tier.
 
 ## 7. Failure & UX Contract
 
 - SSE drop → client auto-retries once with `regenerate=true` (idempotent: server discards unpersisted partial).
-- OpenAI 429/5xx → typed `RATE_LIMITED`/`INTERNAL` → friendly retry UI, never a raw error.
+- Gemini 429/5xx → typed `RATE_LIMITED`/`INTERNAL` → friendly retry UI, never a raw error.
 - Document `failed` status → "We couldn't read this file" card with re-upload CTA.
 - Processing states surfaced live: uploading → parsing → embedding (n%) → ready chip on the attachment.

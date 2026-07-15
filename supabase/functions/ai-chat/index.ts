@@ -1,13 +1,13 @@
 // UniHub ai-chat — streaming chat relay (docs/07-ai-architecture.md)
-// Auth → quota → OpenAI stream → SSE relay → persist. The OpenAI key never
+// Auth → quota → Gemini stream → SSE relay → persist. The Gemini key never
 // leaves this function. Deploy: npx supabase functions deploy ai-chat
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 import { corsHeaders, corsPreflight, errorResponse } from '../_shared/cors.ts';
 
-const OPENAI_API_KEY = Deno.env.get('OPENAI_API_KEY') ?? '';
-const MODEL = Deno.env.get('AI_MODEL_CHAT') ?? 'gpt-4o-mini';
+const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
+const MODEL = Deno.env.get('AI_MODEL_CHAT') ?? 'gemini-2.5-flash';
 const FREE_DAILY_MESSAGES = Number(Deno.env.get('AI_FREE_DAILY_MESSAGES') ?? '15');
 const MAX_OUTPUT_TOKENS = Number(Deno.env.get('AI_MAX_OUTPUT_TOKENS') ?? '2048');
 const HISTORY_TURNS = 12;
@@ -39,8 +39,8 @@ Deno.serve(async (req) => {
   const preflight = corsPreflight(req);
   if (preflight) return preflight;
 
-  if (!OPENAI_API_KEY) {
-    return errorResponse('INTERNAL', 'OPENAI_API_KEY is not configured', 500);
+  if (!GEMINI_API_KEY) {
+    return errorResponse('INTERNAL', 'GEMINI_API_KEY is not configured', 500);
   }
 
   // ── Auth ──────────────────────────────────────────────────────────────────
@@ -124,11 +124,13 @@ Deno.serve(async (req) => {
     ? `${BASE_SYSTEM_PROMPT}\n\n${MODE_PROMPTS[mode]}`
     : BASE_SYSTEM_PROMPT;
 
-  const messages = [
-    { role: 'system', content: systemPrompt },
-    ...(history ?? []).reverse(),
-    { role: 'user', content: message },
-  ];
+  // Gemini contents: roles are 'user'/'model'; system prompt goes separately.
+  const contents = [...(history ?? []).reverse(), { role: 'user', content: message }].map(
+    (m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }),
+  );
 
   await admin.from('ai_messages').insert({
     conversation_id: conversationId,
@@ -137,23 +139,25 @@ Deno.serve(async (req) => {
     content: message,
   });
 
-  // ── OpenAI stream → SSE relay ─────────────────────────────────────────────
-  const openaiRes = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${OPENAI_API_KEY}`,
-      'Content-Type': 'application/json',
+  // ── Gemini stream → SSE relay ─────────────────────────────────────────────
+  const geminiRes = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse`,
+    {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': GEMINI_API_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
+      }),
     },
-    body: JSON.stringify({
-      model: MODEL,
-      messages,
-      stream: true,
-      max_tokens: MAX_OUTPUT_TOKENS,
-    }),
-  });
+  );
 
-  if (!openaiRes.ok || !openaiRes.body) {
-    const status = openaiRes.status === 429 ? 429 : 502;
+  if (!geminiRes.ok || !geminiRes.body) {
+    const status = geminiRes.status === 429 ? 429 : 502;
     return errorResponse(
       status === 429 ? 'RATE_LIMITED' : 'INTERNAL',
       'Model is unavailable right now',
@@ -172,7 +176,7 @@ Deno.serve(async (req) => {
 
       send({ type: 'meta', conversationId });
 
-      const reader = openaiRes.body!.getReader();
+      const reader = geminiRes.body!.getReader();
       let buffer = '';
       try {
         while (true) {
@@ -183,10 +187,12 @@ Deno.serve(async (req) => {
           buffer = lines.pop() ?? '';
           for (const line of lines) {
             const data = line.trim().replace(/^data: ?/, '');
-            if (!data || data === '[DONE]') continue;
+            if (!data) continue;
             try {
               const parsed = JSON.parse(data);
-              const token = parsed.choices?.[0]?.delta?.content;
+              const parts: { text?: string }[] =
+                parsed.candidates?.[0]?.content?.parts ?? [];
+              const token = parts.map((p) => p.text ?? '').join('');
               if (token) {
                 assistantText += token;
                 send({ type: 'token', content: token });
