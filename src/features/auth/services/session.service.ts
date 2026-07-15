@@ -13,8 +13,11 @@ async function resolve(session: Session | null) {
   try {
     const profile = await profileRepository.getMe();
     useAuthStore.getState().apply(session, profile);
-  } catch {
+  } catch (error) {
     // Profile fetch failure (offline boot) — keep the session, retry on next event.
+    // A profile==null with a live session routes to onboarding, so a persistent
+    // failure here (e.g. an RLS bug) masquerades as an onboarding loop: log it.
+    if (__DEV__) console.warn('[session] profile fetch failed:', error);
     useAuthStore.getState().apply(session, null);
   }
 }
