@@ -1,6 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
-import { Flame, Pencil, Settings, Star, Trophy, UserPlus } from 'lucide-react-native';
+import { router, type Href } from 'expo-router';
+import {
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  FileUp,
+  Flame,
+  Pencil,
+  Settings,
+  Star,
+  Trophy,
+  UserPlus,
+  type LucideIcon,
+} from 'lucide-react-native';
+import { I18nManager } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,6 +36,34 @@ function StatTile({ icon, value, label }: { icon: React.ReactNode; value: string
       <Text variant="caption" color="textTertiary">
         {label}
       </Text>
+    </Card>
+  );
+}
+
+function MenuRow({ icon: Icon, label, href }: { icon: LucideIcon; label: string; href: Href }) {
+  const { colors, spacing, radius } = useTheme();
+  const Chevron = I18nManager.isRTL ? ChevronLeft : ChevronRight;
+  return (
+    <Card
+      onPress={() => router.push(href)}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
+    >
+      <View
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: radius.xs,
+          backgroundColor: colors.primaryTint,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon size={18} color={colors.primaryText} strokeWidth={1.75} />
+      </View>
+      <Text variant="headline" style={{ flex: 1 }}>
+        {label}
+      </Text>
+      <Chevron size={18} color={colors.textTertiary} />
     </Card>
   );
 }
@@ -122,6 +163,11 @@ export function ProfileScreen() {
             value={String(profile.streakCurrent)}
             label={t('profile.streak')}
           />
+        </View>
+
+        <View style={{ gap: spacing.xs }}>
+          <MenuRow icon={Bookmark} label={t('profile.savedItems')} href="/saved" />
+          <MenuRow icon={FileUp} label={t('profile.myUploads')} href="/my-uploads" />
         </View>
       </View>
     </Screen>

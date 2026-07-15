@@ -23,6 +23,7 @@ import { toast } from '@/shared/store/ui.store';
 import { useTheme } from '@/theme';
 
 import { resourceRepository } from '../api/resource.repository';
+import { ContributorsRail } from '../components/ContributorsRail';
 import { ResourceCard } from '../components/ResourceCard';
 import {
   RESOURCE_TYPES,
@@ -165,6 +166,13 @@ export function LibraryScreen() {
             </View>
           )}
           keyExtractor={(item) => item.id}
+          ListHeaderComponent={
+            !debouncedQuery && !type ? (
+              <View style={{ paddingHorizontal: spacing.gutter, paddingBottom: spacing.sm }}>
+                <ContributorsRail />
+              </View>
+            ) : null
+          }
           contentContainerStyle={{ paddingTop: spacing.sm, paddingBottom: insets.bottom + 90 }}
           onEndReached={() => {
             if (list.hasNextPage && !list.isFetchingNextPage) list.fetchNextPage();

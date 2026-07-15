@@ -74,3 +74,12 @@ export interface Page<T> {
   items: T[];
   nextCursor: string | null;
 }
+
+export interface Contributor {
+  id: string;
+  username: string;
+  fullName: string;
+  avatarUrl: string | null;
+  uploadsCount: number;
+  level: number;
+}

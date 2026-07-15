@@ -76,7 +76,16 @@
     "upcomingEvents": "الفعاليات القادمة",
     "recentNotes": "أحدث الملاحظات",
     "fromCommunity": "من مجتمعاتك",
-    "dayStreak": "سلسلة {{count}} يوم"
+    "dayStreak": "سلسلة {{count}} يوم",
+    "studentFallback": "طالب",
+    "actions": {
+      "ai": "المساعد الذكي",
+      "marketplace": "السوق",
+      "jobs": "الوظائف",
+      "events": "الفعاليات",
+      "gpa": "المعدل",
+      "focus": "التركيز"
+    }
   },
   "library": {
     "all": "الكل",
@@ -116,7 +125,9 @@
     "comments": "التعليقات",
     "commentPlaceholder": "اكتب تعليقاً…",
     "send": "إرسال",
-    "noComments": "لا توجد تعليقات بعد — ابدأ النقاش."
+    "noComments": "لا توجد تعليقات بعد — ابدأ النقاش.",
+    "topContributors": "أبرز المساهمين",
+    "uploadsShort": "{{count}} مساهمة"
   },
   "profile": {
     "edit": "تعديل الملف الشخصي",
@@ -124,7 +135,13 @@
     "saved": "تم تحديث الملف الشخصي",
     "level": "المستوى",
     "levelN": "مستوى {{n}}",
-    "streak": "السلسلة"
+    "streak": "السلسلة",
+    "savedItems": "المحفوظات",
+    "savedEmptyTitle": "لا توجد محفوظات بعد",
+    "savedEmptyBody": "احفظ المصادر في المكتبة لتجدها هنا.",
+    "myUploads": "مساهماتي",
+    "uploadsEmptyTitle": "لا توجد مساهمات بعد",
+    "uploadsEmptyBody": "شارك أول ملاحظاتك أو امتحاناتك السابقة مع قسمك."
   },
   "errors": {
     "generic": "حدث خطأ ما",

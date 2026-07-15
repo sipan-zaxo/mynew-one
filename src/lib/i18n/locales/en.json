@@ -76,7 +76,16 @@
     "upcomingEvents": "Upcoming events",
     "recentNotes": "Recent notes",
     "fromCommunity": "From your communities",
-    "dayStreak": "{{count}}-day streak"
+    "dayStreak": "{{count}}-day streak",
+    "studentFallback": "Student",
+    "actions": {
+      "ai": "AI Assistant",
+      "marketplace": "Marketplace",
+      "jobs": "Jobs",
+      "events": "Events",
+      "gpa": "GPA",
+      "focus": "Focus"
+    }
   },
   "library": {
     "all": "All",
@@ -116,7 +125,9 @@
     "comments": "Comments",
     "commentPlaceholder": "Write a comment…",
     "send": "Send",
-    "noComments": "No comments yet — start the discussion."
+    "noComments": "No comments yet — start the discussion.",
+    "topContributors": "Top contributors",
+    "uploadsShort": "{{count}} uploads"
   },
   "profile": {
     "edit": "Edit profile",
@@ -124,7 +135,13 @@
     "saved": "Profile updated",
     "level": "Level",
     "levelN": "Lv {{n}}",
-    "streak": "Streak"
+    "streak": "Streak",
+    "savedItems": "Saved",
+    "savedEmptyTitle": "Nothing saved yet",
+    "savedEmptyBody": "Bookmark resources in the Library to find them here.",
+    "myUploads": "My uploads",
+    "uploadsEmptyTitle": "No uploads yet",
+    "uploadsEmptyBody": "Share your first notes or past exams with your department."
   },
   "errors": {
     "generic": "Something went wrong",

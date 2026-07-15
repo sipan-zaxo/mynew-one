@@ -18,5 +18,9 @@ export const qk = {
     list: (filters: unknown) => ['library', 'list', filters] as const,
     detail: (id: string) => ['library', 'detail', id] as const,
     comments: (id: string) => ['library', 'comments', id] as const,
+    contributors: ['library', 'contributors'] as const,
+    bookmarked: ['library', 'bookmarked'] as const,
+    myUploads: ['library', 'myUploads'] as const,
+    recent: (departmentId: string | null) => ['library', 'recent', departmentId] as const,
   },
 } as const;

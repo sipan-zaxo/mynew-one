@@ -76,7 +76,16 @@
     "upcomingEvents": "ڕووداوە داهاتووەکان",
     "recentNotes": "نۆتە نوێیەکان",
     "fromCommunity": "لە کۆمەڵگەکانت",
-    "dayStreak": "زنجیرەی {{count}} ڕۆژ"
+    "dayStreak": "زنجیرەی {{count}} ڕۆژ",
+    "studentFallback": "خوێندکار",
+    "actions": {
+      "ai": "یاریدەدەری زیرەک",
+      "marketplace": "بازاڕ",
+      "jobs": "کارەکان",
+      "events": "ڕووداوەکان",
+      "gpa": "کۆنمرە",
+      "focus": "سەرنج"
+    }
   },
   "library": {
     "all": "هەموو",
@@ -116,7 +125,9 @@
     "comments": "لێدوانەکان",
     "commentPlaceholder": "لێدوانێک بنووسە…",
     "send": "ناردن",
-    "noComments": "هێشتا هیچ لێدوانێک نییە — گفتوگۆکە دەست پێ بکە."
+    "noComments": "هێشتا هیچ لێدوانێک نییە — گفتوگۆکە دەست پێ بکە.",
+    "topContributors": "بەشدارە دیارەکان",
+    "uploadsShort": "{{count}} بارکراو"
   },
   "profile": {
     "edit": "دەستکاری پرۆفایل",
@@ -124,7 +135,13 @@
     "saved": "پرۆفایل نوێکرایەوە",
     "level": "ئاست",
     "levelN": "ئاستی {{n}}",
-    "streak": "زنجیرە"
+    "streak": "زنجیرە",
+    "savedItems": "پاشەکەوتکراوەکان",
+    "savedEmptyTitle": "هێشتا هیچ پاشەکەوت نەکراوە",
+    "savedEmptyBody": "سەرچاوەکان لە کتێبخانە نیشانە بکە بۆ ئەوەی لێرە بیاندۆزیتەوە.",
+    "myUploads": "بارکراوەکانم",
+    "uploadsEmptyTitle": "هێشتا هیچ بارنەکراوە",
+    "uploadsEmptyBody": "یەکەم نۆت یان ئەزموونی پێشووت لەگەڵ بەشەکەت هاوبەش بکە."
   },
   "errors": {
     "generic": "هەڵەیەک ڕوویدا",

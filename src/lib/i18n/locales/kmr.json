@@ -76,7 +76,16 @@
     "upcomingEvents": "Bûyerên bên",
     "recentNotes": "Notên dawî",
     "fromCommunity": "Ji civakên te",
-    "dayStreak": "Zincîra {{count}} rojan"
+    "dayStreak": "Zincîra {{count}} rojan",
+    "studentFallback": "Xwendekar",
+    "actions": {
+      "ai": "Alîkarê Zîrek",
+      "marketplace": "Bazar",
+      "jobs": "Kar",
+      "events": "Bûyer",
+      "gpa": "Navîn",
+      "focus": "Bal"
+    }
   },
   "library": {
     "all": "Hemû",
@@ -116,7 +125,9 @@
     "comments": "Şîrove",
     "commentPlaceholder": "Şîroveyekê binivîse…",
     "send": "Bişîne",
-    "noComments": "Hîn şîrove tune — gotûbêjê dest pê bike."
+    "noComments": "Hîn şîrove tune — gotûbêjê dest pê bike.",
+    "topContributors": "Beşdarên pêşeng",
+    "uploadsShort": "{{count}} barkirin"
   },
   "profile": {
     "edit": "Profîlê biguherîne",
@@ -124,7 +135,13 @@
     "saved": "Profîl hat nûkirin",
     "level": "Ast",
     "levelN": "Asta {{n}}",
-    "streak": "Zincîr"
+    "streak": "Zincîr",
+    "savedItems": "Tomarkirî",
+    "savedEmptyTitle": "Hîn tiştek nehatiye tomarkirin",
+    "savedEmptyBody": "Çavkaniyan di Pirtûkxaneyê de nîşan bike da ku li vir bibînî.",
+    "myUploads": "Barkirinên min",
+    "uploadsEmptyTitle": "Hîn barkirin tune",
+    "uploadsEmptyBody": "Notên xwe yên yekem an ezmûnên berê bi beşa xwe re parve bike."
   },
   "errors": {
     "generic": "Çewtiyek çêbû",

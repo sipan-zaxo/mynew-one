@@ -4,6 +4,7 @@ import { AppError, toAppError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase/client';
 
 import type {
+  Contributor,
   CreateResourceInput,
   Page,
   Resource,
@@ -274,5 +275,70 @@ export const resourceRepository = {
       body,
     });
     if (error) throw toAppError(error);
+  },
+
+  async topContributors(limit = 10): Promise<Contributor[]> {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, username, full_name, avatar_url, uploads_count, level')
+      .gt('uploads_count', 0)
+      .order('uploads_count', { ascending: false })
+      .limit(limit);
+    if (error) throw toAppError(error);
+    return data.map((row) => ({
+      id: row.id,
+      username: row.username,
+      fullName: row.full_name,
+      avatarUrl: row.avatar_url,
+      uploadsCount: row.uploads_count,
+      level: row.level,
+    }));
+  },
+
+  /** Bookmarked resources, newest bookmark first. Polymorphic table → two-step fetch. */
+  async bookmarked(): Promise<Resource[]> {
+    const userId = await requireUserId();
+    const { data: marks, error: marksError } = await supabase
+      .from('bookmarks')
+      .select('entity_id')
+      .eq('user_id', userId)
+      .eq('entity_type', 'resource')
+      .order('created_at', { ascending: false })
+      .limit(100);
+    if (marksError) throw toAppError(marksError);
+    if (marks.length === 0) return [];
+
+    const ids = marks.map((m) => m.entity_id);
+    const { data, error } = await supabase.from('resources').select(LIST_SELECT).in('id', ids);
+    if (error) throw toAppError(error);
+
+    const byId = new Map(data.map((row: any) => [row.id, mapRow(row)]));
+    return ids.map((id) => byId.get(id)).filter((r): r is Resource => !!r);
+  },
+
+  async myUploads(): Promise<Resource[]> {
+    const userId = await requireUserId();
+    const { data, error } = await supabase
+      .from('resources')
+      .select(LIST_SELECT)
+      .eq('uploader_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(100);
+    if (error) throw toAppError(error);
+    return data.map(mapRow);
+  },
+
+  /** Recent published resources for the user's department (falls back to newest overall). */
+  async recentForDepartment(departmentId: string | null, limit = 10): Promise<Resource[]> {
+    let q = supabase
+      .from('resources')
+      .select(LIST_SELECT)
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (departmentId) q = q.eq('department_id', departmentId);
+    const { data, error } = await q;
+    if (error) throw toAppError(error);
+    return data.map(mapRow);
   },
 };
