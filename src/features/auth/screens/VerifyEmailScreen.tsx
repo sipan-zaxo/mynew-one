@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -82,6 +82,20 @@ export function VerifyEmailScreen() {
               </Text>
             </Pressable>
           )}
+        </View>
+
+        {/* Default Supabase emails contain a confirmation LINK, not a code
+            (template editing requires custom SMTP). Offer that path too. */}
+        <View style={{ gap: spacing.xs, marginTop: spacing.md }}>
+          <Text variant="footnote" color="textTertiary" align="center">
+            {t('auth.linkFlowHint')}
+          </Text>
+          <Button
+            label={t('auth.linkFlowCta')}
+            variant="secondary"
+            fullWidth
+            onPress={() => router.replace('/login')}
+          />
         </View>
       </View>
     </AuthScaffold>

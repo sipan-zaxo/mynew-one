@@ -42,6 +42,8 @@
     "resendCode": "Kodê dîsa bişîne",
     "resendIn": "Dîsa şandin piştî {{seconds}} çirkeyan",
     "codeResent": "Kodek nû hat şandin",
+    "linkFlowHint": "Li şûna kodê lînkek pejirandinê hat? Lînka di e-nameyê de veke, paşê li vir têkeve.",
+    "linkFlowCta": "Bi lînkê pejirand — têkeve",
     "noAccount": "Hesabê te tune?",
     "haveAccount": "Jixwe hesabê te heye?",
     "guestGateTitle": "Hesabê xwe çêke",

@@ -19,9 +19,15 @@ npx supabase db push                    # applies supabase/migrations/*
 | Setting | Where | Value / action |
 |---|---|---|
 | **Anonymous sign-ins** | Sign In / Up → Anonymous | **Enable** — required for "Continue as guest" |
-| **Confirm signup email template** | Emails → Templates → Confirm signup | Replace `{{ .ConfirmationURL }}` with `{{ .Token }}` (the app verifies a 6-digit code in-app) |
 | **Password reset redirect** | URL Configuration → Redirect URLs | Add `unihub://reset-password` |
 | Minimum password length | Sign In / Up → Passwords | 8 |
+
+### Email confirmation: link vs 6-digit code
+
+Supabase's built-in email service always sends the **default link-style template** — editing templates (and the `{{ .Token }}` code flow) requires connecting **custom SMTP** (Authentication → Emails → "Set up SMTP"). The built-in service is also rate-limited (a few emails/hour) and intended for testing only.
+
+- **Without SMTP (default):** users tap the confirmation **link** in the email (the browser may show a blank page afterwards — verification already happened), then return to the app and log in. The verify screen offers exactly this path ("I confirmed via the link — log in").
+- **With custom SMTP (recommended before launch):** use a free provider (Resend, Brevo). Once connected, edit *Emails → Confirm signup* → Source and replace `{{ .ConfirmationURL }}` with `{{ .Token }}` — the in-app 6-digit code flow then works, which is the better mobile UX.
 
 ## 3. Verify
 

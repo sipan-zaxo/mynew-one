@@ -42,6 +42,8 @@
     "resendCode": "Resend code",
     "resendIn": "Resend in {{seconds}}s",
     "codeResent": "A new code is on its way",
+    "linkFlowHint": "Got a confirmation link instead of a code? Tap the link in the email, then log in here.",
+    "linkFlowCta": "I confirmed via the link — log in",
     "noAccount": "Don't have an account?",
     "haveAccount": "Already have an account?",
     "guestGateTitle": "Create your account",
