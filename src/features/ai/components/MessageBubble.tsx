@@ -1,9 +1,13 @@
-import { memo } from 'react';
+import * as Speech from 'expo-speech';
+import { FileText, Volume2, VolumeX } from 'lucide-react-native';
+import { memo, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Markdown from 'react-native-markdown-display';
 
-import { Text } from '@/shared/components/ui';
+import { PressableScale, Text } from '@/shared/components/ui';
 import { useTheme, type Theme } from '@/theme';
+
+import type { AiSource } from '../types/ai.types';
 
 function markdownStyles(theme: Theme) {
   const { colors, typography, radius, spacing } = theme;
@@ -56,17 +60,54 @@ function markdownStyles(theme: Theme) {
   } as const;
 }
 
+/** Markdown → plain text for TTS. */
+function speakable(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#*_>|~]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 3800);
+}
+
 export const MessageBubble = memo(function MessageBubble({
   role,
   content,
   streaming = false,
+  sources,
 }: {
   role: 'user' | 'assistant';
   content: string;
   streaming?: boolean;
+  sources?: AiSource[];
 }) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
+  const [speaking, setSpeaking] = useState(false);
+
+  // Leaving the screen mid-speech must not leave the voice running.
+  useEffect(() => {
+    return () => {
+      if (speaking) Speech.stop();
+    };
+  }, [speaking]);
+
+  const toggleSpeech = () => {
+    if (speaking) {
+      Speech.stop();
+      setSpeaking(false);
+      return;
+    }
+    Speech.stop();
+    Speech.speak(speakable(content), {
+      onDone: () => setSpeaking(false),
+      onStopped: () => setSpeaking(false),
+      onError: () => setSpeaking(false),
+    });
+    setSpeaking(true);
+  };
 
   if (role === 'user') {
     return (
@@ -88,6 +129,8 @@ export const MessageBubble = memo(function MessageBubble({
     );
   }
 
+  const SpeechIcon = speaking ? VolumeX : Volume2;
+
   return (
     <View
       style={{
@@ -102,9 +145,53 @@ export const MessageBubble = memo(function MessageBubble({
         paddingVertical: spacing.xxs,
       }}
     >
-      <Markdown style={markdownStyles(theme)}>
-        {content + (streaming ? ' ▍' : '')}
-      </Markdown>
+      <Markdown style={markdownStyles(theme)}>{content + (streaming ? ' ▍' : '')}</Markdown>
+
+      {sources && sources.length > 0 ? (
+        <View
+          style={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: spacing.xxs,
+            paddingBottom: spacing.xs,
+          }}
+        >
+          {sources.map((source, i) => (
+            <View
+              key={`${source.title}-${source.page ?? i}`}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
+                backgroundColor: colors.bgSunken,
+                borderWidth: 1,
+                borderColor: colors.borderSubtle,
+                borderRadius: radius.full,
+                paddingHorizontal: spacing.xs,
+                paddingVertical: 3,
+              }}
+            >
+              <FileText size={11} color={colors.textTertiary} strokeWidth={2} />
+              <Text variant="caption" color="textSecondary" numberOfLines={1}>
+                {source.title}
+                {source.page ? ` · ${source.page}` : ''}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+
+      {!streaming && content ? (
+        <View style={{ flexDirection: 'row', paddingBottom: spacing.xxs }}>
+          <PressableScale onPress={toggleSpeech} accessibilityLabel="Speak" hitSlop={8}>
+            <SpeechIcon
+              size={15}
+              color={speaking ? colors.primary : colors.textTertiary}
+              strokeWidth={2}
+            />
+          </PressableScale>
+        </View>
+      ) : null}
     </View>
   );
 });

@@ -36,27 +36,31 @@ Supabase's built-in email service always sends the **default link-style template
 3. Complete onboarding (photo upload exercises the `avatars` bucket) → land on Home.
 4. Settings → switch theme and language; sign out; "Continue as guest" → tabs open in guest mode.
 
-## 4. Phase 3 — AI Assistant (Edge Function)
+## 4. Phase 3 — AI Assistant (Edge Functions)
 
-The AI chat requires two one-time steps that only the project owner can do:
+The AI features require one-time steps that only the project owner can do:
 
 ```bash
-# 1. Apply migration 00007 (paste supabase/migrations/00007_ai_chat.sql in the
-#    SQL Editor, or run the full combined-setup.sql on a fresh project)
+# 1. Apply migrations 00007 + 00008 (paste them in the SQL Editor in order,
+#    or run the full combined-setup.sql on a fresh project)
 
-# 2. Authenticate the CLI (opens browser) and deploy the function
+# 2. Authenticate the CLI (opens browser) and deploy the functions
 npx supabase login
-npx supabase functions deploy ai-chat --project-ref rtgbtrjpbbvruphvyrgt
+npx supabase functions deploy ai-chat process-document ai-generate --project-ref rtgbtrjpbbvruphvyrgt
 
 # 3. Set the Gemini key as a function secret (never goes in the app).
 #    Get one free at https://aistudio.google.com → Get API key.
 npx supabase secrets set GEMINI_API_KEY=your-key-here --project-ref rtgbtrjpbbvruphvyrgt
 ```
 
-Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gemini-2.5-flash`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_MAX_OUTPUT_TOKENS` (default 2048).
+Functions: `ai-chat` (streaming chat + RAG retrieval over attached documents),
+`process-document` (parse/chunk/embed uploads into pgvector), `ai-generate`
+(flashcard decks and MCQ quizzes via structured output).
+
+Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gemini-2.5-flash`), `AI_EMBED_MODEL` (default `gemini-embedding-001`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_FREE_DAILY_UPLOADS` (default 2 — raise while testing), `AI_MAX_DOC_PAGES` (default 30), `AI_MAX_OUTPUT_TOKENS` (default 2048).
 
 ## Later phases will add
 
 - Moderation pipeline + resource publish queue (flips resources.status default to 'pending')
-- RAG document upload (pgvector tables + embed function)
+- Voice input (needs a dev-client build — expo-speech-recognition is not in Expo Go)
 - Realtime + push credentials (Phase 4)

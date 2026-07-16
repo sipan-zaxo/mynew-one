@@ -1,9 +1,9 @@
--- UniHub — combined schema + seed (migrations 00001-00007 + seeds)
+-- UniHub — combined schema + seed (migrations 00001-00008 + seeds)
 -- FRESH projects only: paste into Supabase SQL Editor and Run.
--- Existing projects: paste only the migration files you haven't run yet.
+-- Existing projects: paste only the migration files you have not run yet.
 
--- ===== supabase\migrations\00001_extensions_and_helpers.sql =====
--- UniHub 00001 â€” extensions & shared helpers
+-- ===== migrations/00001_extensions_and_helpers.sql =====
+-- UniHub 00001 — extensions & shared helpers
 -- Source of truth for schema is this migrations folder (docs/03-database-schema.md).
 
 create extension if not exists pgcrypto;
@@ -17,9 +17,9 @@ returns uuid
 language sql stable
 as $$ select auth.uid() $$;
 
--- ===== supabase\migrations\00002_academic_structure.sql =====
--- UniHub 00002 â€” geography & academic structure
--- countries â†’ universities â†’ colleges â†’ departments â†’ subjects, plus interests.
+-- ===== migrations/00002_academic_structure.sql =====
+-- UniHub 00002 — geography & academic structure
+-- countries → universities → colleges → departments → subjects, plus interests.
 -- All name columns are jsonb i18n maps: {"en": "...", "ckb": "...", "ar": "..."}.
 
 create table public.countries (
@@ -72,7 +72,7 @@ create index on public.colleges (university_id);
 create index on public.departments (college_id);
 create index on public.subjects (department_id, stage);
 
--- Reference data: world-readable, admin-written (service role only â€” no write policies).
+-- Reference data: world-readable, admin-written (service role only — no write policies).
 alter table public.countries    enable row level security;
 alter table public.universities enable row level security;
 alter table public.colleges     enable row level security;
@@ -87,8 +87,8 @@ create policy "read departments"  on public.departments  for select using (true)
 create policy "read subjects"     on public.subjects     for select using (true);
 create policy "read interests"    on public.interests    for select using (true);
 
--- ===== supabase\migrations\00003_profiles.sql =====
--- UniHub 00003 â€” profiles, settings, interests, follows, blocks, devices
+-- ===== migrations/00003_profiles.sql =====
+-- UniHub 00003 — profiles, settings, interests, follows, blocks, devices
 
 create table public.profiles (
   id             uuid primary key references auth.users(id) on delete cascade,
@@ -184,7 +184,7 @@ as $$
 $$;
 
 -- Auto-provision profile + settings on signup. Username derives from email local
--- part; collisions get a random suffix. Anonymous (guest) users get no profile â€”
+-- part; collisions get a random suffix. Anonymous (guest) users get no profile —
 -- they create one on account conversion.
 create or replace function public.handle_new_user()
 returns trigger
@@ -241,7 +241,7 @@ create trigger follows_counter
   after insert or delete on public.follows
   for each row execute function public.sync_follow_counts();
 
--- â”€â”€ RLS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── RLS ──────────────────────────────────────────────────────────────────────
 alter table public.profiles       enable row level security;
 alter table public.user_settings  enable row level security;
 alter table public.user_interests enable row level security;
@@ -295,8 +295,8 @@ create policy "own blocks"     on public.blocks for all
 create policy "own devices"    on public.devices for all
   using (user_id = auth_uid()) with check (user_id = auth_uid());
 
--- ===== supabase\migrations\00004_storage_avatars.sql =====
--- UniHub 00004 â€” avatar storage bucket
+-- ===== migrations/00004_storage_avatars.sql =====
+-- UniHub 00004 — avatar storage bucket
 -- Public read; each user writes only inside their own {userId}/ folder.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -320,9 +320,9 @@ create policy "avatars owner delete"
   on storage.objects for delete
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
 
--- ===== supabase\migrations\00005_resources.sql =====
--- UniHub 00005 â€” resources (library + notes), social layer, storage
--- docs/03-database-schema.md Â§2.3. Phase 2 note: status defaults to 'published'
+-- ===== migrations/00005_resources.sql =====
+-- UniHub 00005 — resources (library + notes), social layer, storage
+-- docs/03-database-schema.md §2.3. Phase 2 note: status defaults to 'published'
 -- (client never writes it); moderation flips the default to 'pending' when the
 -- moderation Edge Function lands.
 
@@ -383,7 +383,7 @@ create table public.downloads (
   primary key (resource_id, user_id)
 );
 
--- Polymorphic bookmarks â€” resources now; posts/listings/jobs/events reuse it later.
+-- Polymorphic bookmarks — resources now; posts/listings/jobs/events reuse it later.
 create table public.bookmarks (
   user_id     uuid references public.profiles(id) on delete cascade,
   entity_type text not null check (entity_type in ('resource','post','listing','job','event','tutor')),
@@ -392,7 +392,7 @@ create table public.bookmarks (
   primary key (user_id, entity_type, entity_id)
 );
 
--- Polymorphic comments â€” resources now; posts/events reuse it later.
+-- Polymorphic comments — resources now; posts/events reuse it later.
 create table public.comments (
   id           uuid primary key default gen_random_uuid(),
   author_id    uuid not null references public.profiles(id),
@@ -412,7 +412,7 @@ create table public.comment_likes (
   primary key (comment_id, user_id)
 );
 
--- â”€â”€ Indexes (hot paths from docs/03 Â§3) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── Indexes (hot paths from docs/03 §3) ─────────────────────────────────────
 create index on public.resources (department_id, type, status, created_at desc);
 create index on public.resources (uploader_id, created_at desc);
 create index on public.resources (status, trending_score desc);
@@ -423,7 +423,7 @@ create index on public.comments (parent_id);
 create index on public.bookmarks (user_id, entity_type, created_at desc);
 create index on public.downloads (user_id, created_at desc);
 
--- â”€â”€ Counter triggers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── Counter triggers ────────────────────────────────────────────────────────
 create or replace function public.sync_resource_rating()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare rid uuid;
@@ -507,7 +507,7 @@ create trigger resources_uploads_counter
   after insert or delete on public.resources
   for each row execute function public.sync_uploads_count();
 
--- â”€â”€ RLS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── RLS ─────────────────────────────────────────────────────────────────────
 alter table public.resources        enable row level security;
 alter table public.resource_ratings enable row level security;
 alter table public.resource_likes   enable row level security;
@@ -562,7 +562,7 @@ create policy "read comment likes" on public.comment_likes for select using (tru
 create policy "clike self"   on public.comment_likes for insert with check (user_id = auth_uid());
 create policy "cunlike self" on public.comment_likes for delete using (user_id = auth_uid());
 
--- â”€â”€ Storage: private resources bucket â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── Storage: private resources bucket ───────────────────────────────────────
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('resources', 'resources', false, 52428800, array[
   'application/pdf',
@@ -588,20 +588,20 @@ create policy "resources read published" on storage.objects for select
     )
   );
 
--- ===== supabase\migrations\00006_fix_profiles_rls_recursion.sql =====
--- UniHub 00006 â€” fix "infinite recursion detected in policy" on profiles
+-- ===== migrations/00006_fix_profiles_rls_recursion.sql =====
+-- UniHub 00006 — fix "infinite recursion detected in policy" on profiles
 --
 -- 00003's profiles policies contained subqueries on profiles itself (and on
 -- RLS-filtered user_settings), which makes Postgres reject EVERY select/update
 -- of profiles. Fix:
---   1. security-definer helpers (owned by postgres â†’ bypass RLS â†’ no recursion,
+--   1. security-definer helpers (owned by postgres → bypass RLS → no recursion,
 --      and they read user_settings correctly instead of through the caller's RLS)
 --   2. simple update policy; server-authoritative columns are now protected by
 --      a BEFORE UPDATE trigger instead of policy column comparisons
 --   3. counter trigger functions set a transaction-local bypass flag so they
 --      can keep maintaining the protected counter columns
 
--- â”€â”€ 1. Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── 1. Helpers ───────────────────────────────────────────────────────────────
 create or replace function public.my_university_id()
 returns uuid
 language sql stable security definer set search_path = public
@@ -617,7 +617,7 @@ as $$
   )
 $$;
 
--- â”€â”€ 2. Recreate policies without self-references â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── 2. Recreate policies without self-references ────────────────────────────
 drop policy if exists "profiles visible" on public.profiles;
 create policy "profiles visible" on public.profiles for select using (
   id = auth_uid()
@@ -636,7 +636,7 @@ create policy "update own profile" on public.profiles for update
   using (id = auth_uid())
   with check (id = auth_uid());
 
--- â”€â”€ 3. Guard trigger for server-authoritative columns â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── 3. Guard trigger for server-authoritative columns ───────────────────────
 create or replace function public.protect_profile_fields()
 returns trigger
 language plpgsql
@@ -668,7 +668,7 @@ create trigger profiles_protect_fields
   before update on public.profiles
   for each row execute function public.protect_profile_fields();
 
--- â”€â”€ 4. Counter functions opt in to the bypass flag â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-- ── 4. Counter functions opt in to the bypass flag ──────────────────────────
 create or replace function public.sync_follow_counts()
 returns trigger
 language plpgsql security definer set search_path = public
@@ -702,8 +702,8 @@ begin
 end;
 $$;
 
--- ===== supabase\migrations\00007_ai_chat.sql =====
--- UniHub 00007 â€” AI assistant: conversations, messages, usage metering
+-- ===== migrations/00007_ai_chat.sql =====
+-- UniHub 00007 — AI assistant: conversations, messages, usage metering
 -- docs/07-ai-architecture.md. RAG tables (ai_documents/ai_chunks) arrive with
 -- the document-upload increment. All tables owner-only (RLS pattern B);
 -- ai_usage is written only by the Edge Function (service role).
@@ -771,53 +771,245 @@ $$;
 
 revoke execute on function public.increment_ai_usage(uuid) from anon, authenticated;
 
--- ===== supabase\seed\00_iraq_universities.sql =====
--- UniHub seed â€” Iraq & Kurdistan Region launch data
+-- ===== migrations/00008_ai_rag_study.sql =====
+-- UniHub 00008 — RAG documents (pgvector) + study tools (decks/quizzes)
+-- docs/07-ai-architecture.md §1,3,4. Documents are conversation-scoped;
+-- chunks embed with gemini-embedding-001 @ 1536 dims. All inserts flow
+-- through Edge Functions (service role); reads/reviews are direct under RLS.
+
+create extension if not exists vector with schema extensions;
+
+-- ── Documents ────────────────────────────────────────────────────────────────
+
+create table public.ai_documents (
+  id              uuid primary key default gen_random_uuid(),
+  user_id         uuid not null references public.profiles(id) on delete cascade,
+  conversation_id uuid references public.ai_conversations(id) on delete cascade,
+  title           text not null,
+  storage_path    text not null,
+  mime_type       text not null,
+  size_bytes      bigint not null default 0,
+  page_count      integer not null default 0,
+  chunk_count     integer not null default 0,
+  status          text not null default 'processing'
+                  check (status in ('processing','ready','failed')),
+  error           text,
+  created_at      timestamptz not null default now()
+);
+
+create table public.ai_chunks (
+  id          bigint generated always as identity primary key,
+  document_id uuid not null references public.ai_documents(id) on delete cascade,
+  user_id     uuid not null references public.profiles(id) on delete cascade,
+  chunk_index integer not null,
+  page        integer,
+  content     text not null,
+  embedding   vector(1536) not null
+);
+
+create index on public.ai_documents (conversation_id, status);
+create index on public.ai_documents (user_id, created_at desc);
+create index on public.ai_chunks (document_id, chunk_index);
+create index on public.ai_chunks using hnsw (embedding vector_cosine_ops);
+
+alter table public.ai_documents enable row level security;
+alter table public.ai_chunks    enable row level security;
+
+-- Rows are created/updated only by Edge Functions (service role bypasses RLS).
+create policy "own documents read"   on public.ai_documents for select using (user_id = auth_uid());
+create policy "own documents delete" on public.ai_documents for delete using (user_id = auth_uid());
+create policy "own chunks read"      on public.ai_chunks    for select using (user_id = auth_uid());
+
+-- Top-k cosine retrieval for a conversation's ready documents.
+-- Service-role only: takes p_user as a parameter, so callers must be trusted.
+create or replace function public.match_ai_chunks(
+  p_user uuid,
+  p_conversation uuid,
+  p_query vector(1536),
+  p_count integer default 6
+)
+returns table (content text, page integer, document_title text, similarity real)
+language sql stable
+set search_path = public, extensions
+as $$
+  select c.content, c.page, d.title, (1 - (c.embedding <=> p_query))::real
+  from public.ai_chunks c
+  join public.ai_documents d on d.id = c.document_id
+  where c.user_id = p_user
+    and d.conversation_id = p_conversation
+    and d.status = 'ready'
+  order by c.embedding <=> p_query
+  limit least(p_count, 12);
+$$;
+
+revoke execute on function public.match_ai_chunks(uuid, uuid, vector, integer) from anon, authenticated;
+
+-- ── Upload quota (extends ai_usage from 00007) ───────────────────────────────
+
+alter table public.ai_usage add column uploads integer not null default 0;
+
+create or replace function public.increment_ai_upload(p_user uuid)
+returns void
+language sql security definer set search_path = public
+as $$
+  insert into public.ai_usage (user_id, day, uploads)
+  values (p_user, current_date, 1)
+  on conflict (user_id, day)
+  do update set uploads = public.ai_usage.uploads + 1;
+$$;
+
+revoke execute on function public.increment_ai_upload(uuid) from anon, authenticated;
+
+-- ── Flashcard decks (SM-2 scheduling lives on the card) ─────────────────────
+
+create table public.ai_decks (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  title      text not null,
+  card_count integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table public.ai_cards (
+  id            uuid primary key default gen_random_uuid(),
+  deck_id       uuid not null references public.ai_decks(id) on delete cascade,
+  user_id       uuid not null references public.profiles(id) on delete cascade,
+  front         text not null,
+  back          text not null,
+  -- SM-2 state, updated by the owner from the review screen
+  ease          real not null default 2.5,
+  interval_days real not null default 0,
+  reps          integer not null default 0,
+  lapses        integer not null default 0,
+  due_at        timestamptz not null default now(),
+  created_at    timestamptz not null default now()
+);
+
+create table public.ai_quizzes (
+  id             uuid primary key default gen_random_uuid(),
+  user_id        uuid not null references public.profiles(id) on delete cascade,
+  title          text not null,
+  -- [{question, options: [4 strings], answerIndex, explanation}]
+  questions      jsonb not null,
+  question_count integer not null default 0,
+  last_score     integer,
+  created_at     timestamptz not null default now()
+);
+
+create index on public.ai_decks (user_id, created_at desc);
+create index on public.ai_cards (deck_id, due_at);
+create index on public.ai_quizzes (user_id, created_at desc);
+
+alter table public.ai_decks   enable row level security;
+alter table public.ai_cards   enable row level security;
+alter table public.ai_quizzes enable row level security;
+
+-- Generation inserts via service role; owners read, review (update), delete.
+create policy "own decks read"    on public.ai_decks for select using (user_id = auth_uid());
+create policy "own decks update"  on public.ai_decks for update
+  using (user_id = auth_uid()) with check (user_id = auth_uid());
+create policy "own decks delete"  on public.ai_decks for delete using (user_id = auth_uid());
+
+create policy "own cards read"    on public.ai_cards for select using (user_id = auth_uid());
+create policy "own cards update"  on public.ai_cards for update
+  using (user_id = auth_uid()) with check (user_id = auth_uid());
+create policy "own cards delete"  on public.ai_cards for delete using (user_id = auth_uid());
+
+create policy "own quizzes read"   on public.ai_quizzes for select using (user_id = auth_uid());
+create policy "own quizzes update" on public.ai_quizzes for update
+  using (user_id = auth_uid()) with check (user_id = auth_uid());
+create policy "own quizzes delete" on public.ai_quizzes for delete using (user_id = auth_uid());
+
+-- Denormalized card_count (counter trigger, not runtime COUNT)
+create or replace function public.sync_deck_card_count()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.ai_decks set card_count = card_count + 1 where id = new.deck_id;
+    return new;
+  elsif tg_op = 'DELETE' then
+    update public.ai_decks set card_count = greatest(card_count - 1, 0) where id = old.deck_id;
+    return old;
+  end if;
+  return null;
+end;
+$$;
+
+create trigger trg_ai_cards_count
+  after insert or delete on public.ai_cards
+  for each row execute function public.sync_deck_card_count();
+
+-- ── Private uploads bucket ───────────────────────────────────────────────────
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('ai-uploads', 'ai-uploads', false, 20971520, array[
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'text/plain', 'text/markdown',
+  'image/jpeg', 'image/png', 'image/webp'
+])
+on conflict (id) do nothing;
+
+create policy "ai-uploads owner write"
+  on storage.objects for insert
+  with check (bucket_id = 'ai-uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create policy "ai-uploads owner read"
+  on storage.objects for select
+  using (bucket_id = 'ai-uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create policy "ai-uploads owner delete"
+  on storage.objects for delete
+  using (bucket_id = 'ai-uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ===== seed/00_iraq_universities.sql =====
+-- UniHub seed — Iraq & Kurdistan Region launch data
 -- Run after migrations: psql -f supabase/seed/00_iraq_universities.sql
 
 insert into public.countries (code, name) values
-  ('IQ', '{"en":"Iraq","ckb":"Ø¹ÛŽØ±Ø§Ù‚","kmr":"ÃŽraq","ar":"Ø§Ù„Ø¹Ø±Ø§Ù‚"}')
+  ('IQ', '{"en":"Iraq","ckb":"عێراق","kmr":"Îraq","ar":"العراق"}')
 on conflict (code) do nothing;
 
 with iq as (select id from public.countries where code = 'IQ')
 insert into public.universities (country_id, name, slug, city) values
-  ((select id from iq), '{"en":"Salahaddin University-Erbil","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø³Û•ÚµØ§Ø­Û•Ø¯ÛŒÙ†-Ù‡Û•ÙˆÙ„ÛŽØ±","ar":"Ø¬Ø§Ù…Ø¹Ø© ØµÙ„Ø§Ø­ Ø§Ù„Ø¯ÙŠÙ†-Ø£Ø±Ø¨ÙŠÙ„"}', 'salahaddin-university', 'Erbil'),
-  ((select id from iq), '{"en":"University of Sulaimani","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø³Ù„ÛŽÙ…Ø§Ù†ÛŒ","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„Ø³Ù„ÙŠÙ…Ø§Ù†ÙŠØ©"}', 'university-of-sulaimani', 'Sulaymaniyah'),
-  ((select id from iq), '{"en":"University of Duhok","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø¯Ù‡Û†Ú©","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø¯Ù‡ÙˆÙƒ"}', 'university-of-duhok', 'Duhok'),
-  ((select id from iq), '{"en":"University of Kurdistan HewlÃªr","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ú©ÙˆØ±Ø¯Ø³ØªØ§Ù† Ù‡Û•ÙˆÙ„ÛŽØ±","ar":"Ø¬Ø§Ù…Ø¹Ø© ÙƒØ±Ø¯Ø³ØªØ§Ù† Ø£Ø±Ø¨ÙŠÙ„"}', 'ukh', 'Erbil'),
-  ((select id from iq), '{"en":"Erbil Polytechnic University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ù¾Û†Ù„ÛŒØªÛ•Ú©Ù†ÛŒÚ©ÛŒ Ù‡Û•ÙˆÙ„ÛŽØ±","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø£Ø±Ø¨ÙŠÙ„ Ø§Ù„ØªÙ‚Ù†ÙŠØ©"}', 'erbil-polytechnic', 'Erbil'),
-  ((select id from iq), '{"en":"Sulaimani Polytechnic University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ù¾Û†Ù„ÛŒØªÛ•Ú©Ù†ÛŒÚ©ÛŒ Ø³Ù„ÛŽÙ…Ø§Ù†ÛŒ","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„Ø³Ù„ÙŠÙ…Ø§Ù†ÙŠØ© Ø§Ù„ØªÙ‚Ù†ÙŠØ©"}', 'sulaimani-polytechnic', 'Sulaymaniyah'),
-  ((select id from iq), '{"en":"Duhok Polytechnic University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ù¾Û†Ù„ÛŒØªÛ•Ú©Ù†ÛŒÚ©ÛŒ Ø¯Ù‡Û†Ú©","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø¯Ù‡ÙˆÙƒ Ø§Ù„ØªÙ‚Ù†ÙŠØ©"}', 'duhok-polytechnic', 'Duhok'),
-  ((select id from iq), '{"en":"Koya University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ú©Û†ÛŒÛ•","ar":"Ø¬Ø§Ù…Ø¹Ø© ÙƒÙˆÙŠÙ‡"}', 'koya-university', 'Koya'),
-  ((select id from iq), '{"en":"Soran University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø³Û†Ø±Ø§Ù†","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø³ÙˆØ±Ø§Ù†"}', 'soran-university', 'Soran'),
-  ((select id from iq), '{"en":"University of Zakho","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø²Ø§Ø®Û†","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø²Ø§Ø®Ùˆ"}', 'university-of-zakho', 'Zakho'),
-  ((select id from iq), '{"en":"University of Baghdad","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø¨Û•ØºØ¯Ø§","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø¨ØºØ¯Ø§Ø¯"}', 'university-of-baghdad', 'Baghdad'),
-  ((select id from iq), '{"en":"University of Mosul","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ù…ÙˆØ³Úµ","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„Ù…ÙˆØµÙ„"}', 'university-of-mosul', 'Mosul'),
-  ((select id from iq), '{"en":"University of Basrah","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ø¨Û•Ø³Ø±Û•","ar":"Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„Ø¨ØµØ±Ø©"}', 'university-of-basrah', 'Basrah'),
-  ((select id from iq), '{"en":"Al-Mustansiriya University","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ Ù…ÙˆØ³ØªÛ•Ù†Ø³Ø±ÛŒÛ•","ar":"Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„Ù…Ø³ØªÙ†ØµØ±ÙŠØ©"}', 'mustansiriya', 'Baghdad'),
-  ((select id from iq), '{"en":"University of Technology, Iraq","ckb":"Ø²Ø§Ù†Ú©Û†ÛŒ ØªÛ•Ú©Ù†Û•Ù„Û†Ú˜ÛŒØ§","ar":"Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© Ø§Ù„ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ©"}', 'uot-iraq', 'Baghdad')
+  ((select id from iq), '{"en":"Salahaddin University-Erbil","ckb":"زانکۆی سەڵاحەدین-هەولێر","ar":"جامعة صلاح الدين-أربيل"}', 'salahaddin-university', 'Erbil'),
+  ((select id from iq), '{"en":"University of Sulaimani","ckb":"زانکۆی سلێمانی","ar":"جامعة السليمانية"}', 'university-of-sulaimani', 'Sulaymaniyah'),
+  ((select id from iq), '{"en":"University of Duhok","ckb":"زانکۆی دهۆک","ar":"جامعة دهوك"}', 'university-of-duhok', 'Duhok'),
+  ((select id from iq), '{"en":"University of Kurdistan Hewlêr","ckb":"زانکۆی کوردستان هەولێر","ar":"جامعة كردستان أربيل"}', 'ukh', 'Erbil'),
+  ((select id from iq), '{"en":"Erbil Polytechnic University","ckb":"زانکۆی پۆلیتەکنیکی هەولێر","ar":"جامعة أربيل التقنية"}', 'erbil-polytechnic', 'Erbil'),
+  ((select id from iq), '{"en":"Sulaimani Polytechnic University","ckb":"زانکۆی پۆلیتەکنیکی سلێمانی","ar":"جامعة السليمانية التقنية"}', 'sulaimani-polytechnic', 'Sulaymaniyah'),
+  ((select id from iq), '{"en":"Duhok Polytechnic University","ckb":"زانکۆی پۆلیتەکنیکی دهۆک","ar":"جامعة دهوك التقنية"}', 'duhok-polytechnic', 'Duhok'),
+  ((select id from iq), '{"en":"Koya University","ckb":"زانکۆی کۆیە","ar":"جامعة كويه"}', 'koya-university', 'Koya'),
+  ((select id from iq), '{"en":"Soran University","ckb":"زانکۆی سۆران","ar":"جامعة سوران"}', 'soran-university', 'Soran'),
+  ((select id from iq), '{"en":"University of Zakho","ckb":"زانکۆی زاخۆ","ar":"جامعة زاخو"}', 'university-of-zakho', 'Zakho'),
+  ((select id from iq), '{"en":"University of Baghdad","ckb":"زانکۆی بەغدا","ar":"جامعة بغداد"}', 'university-of-baghdad', 'Baghdad'),
+  ((select id from iq), '{"en":"University of Mosul","ckb":"زانکۆی موسڵ","ar":"جامعة الموصل"}', 'university-of-mosul', 'Mosul'),
+  ((select id from iq), '{"en":"University of Basrah","ckb":"زانکۆی بەسرە","ar":"جامعة البصرة"}', 'university-of-basrah', 'Basrah'),
+  ((select id from iq), '{"en":"Al-Mustansiriya University","ckb":"زانکۆی موستەنسریە","ar":"الجامعة المستنصرية"}', 'mustansiriya', 'Baghdad'),
+  ((select id from iq), '{"en":"University of Technology, Iraq","ckb":"زانکۆی تەکنەلۆژیا","ar":"الجامعة التكنولوجية"}', 'uot-iraq', 'Baghdad')
 on conflict (slug) do nothing;
 
 insert into public.interests (slug, name, icon) values
-  ('programming', '{"en":"Programming","ckb":"Ù¾Ø±Û†Ú¯Ø±Ø§Ù…Ø³Ø§Ø²ÛŒ","ar":"Ø§Ù„Ø¨Ø±Ù…Ø¬Ø©"}', 'code'),
-  ('engineering', '{"en":"Engineering","ckb":"Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ","ar":"Ø§Ù„Ù‡Ù†Ø¯Ø³Ø©"}', 'wrench'),
-  ('medicine',    '{"en":"Medicine","ckb":"Ù¾Ø²ÛŒØ´Ú©ÛŒ","ar":"Ø§Ù„Ø·Ø¨"}', 'stethoscope'),
-  ('business',    '{"en":"Business","ckb":"Ø¨Ø§Ø²Ø±Ú¯Ø§Ù†ÛŒ","ar":"Ø§Ù„Ø£Ø¹Ù…Ø§Ù„"}', 'briefcase'),
-  ('law',         '{"en":"Law","ckb":"ÛŒØ§Ø³Ø§","ar":"Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†"}', 'scale'),
-  ('agriculture', '{"en":"Agriculture","ckb":"Ú©Ø´ØªÙˆÚ©Ø§Úµ","ar":"Ø§Ù„Ø²Ø±Ø§Ø¹Ø©"}', 'sprout'),
-  ('languages',   '{"en":"Languages","ckb":"Ø²Ù…Ø§Ù†Û•Ú©Ø§Ù†","ar":"Ø§Ù„Ù„ØºØ§Øª"}', 'languages'),
-  ('design',      '{"en":"Design","ckb":"Ø¯ÛŒØ²Ø§ÛŒÙ†","ar":"Ø§Ù„ØªØµÙ…ÙŠÙ…"}', 'palette'),
-  ('sports',      '{"en":"Sports","ckb":"ÙˆÛ•Ø±Ø²Ø´","ar":"Ø§Ù„Ø±ÙŠØ§Ø¶Ø©"}', 'dumbbell'),
-  ('music',       '{"en":"Music","ckb":"Ù…Û†Ø³ÛŒÙ‚Ø§","ar":"Ø§Ù„Ù…ÙˆØ³ÙŠÙ‚Ù‰"}', 'music'),
-  ('gaming',      '{"en":"Gaming","ckb":"ÛŒØ§Ø±ÛŒ","ar":"Ø§Ù„Ø£Ù„Ø¹Ø§Ø¨"}', 'gamepad-2'),
-  ('photography', '{"en":"Photography","ckb":"ÙˆÛŽÙ†Û•Ú¯Ø±ØªÙ†","ar":"Ø§Ù„ØªØµÙˆÙŠØ±"}', 'camera'),
-  ('volunteering','{"en":"Volunteering","ckb":"Ø®Û†Ø¨Û•Ø®Ø´ÛŒ","ar":"Ø§Ù„ØªØ·ÙˆØ¹"}', 'heart-handshake'),
-  ('research',    '{"en":"Research","ckb":"ØªÙˆÛŽÚ˜ÛŒÙ†Û•ÙˆÛ•","ar":"Ø§Ù„Ø¨Ø­Ø« Ø§Ù„Ø¹Ù„Ù…ÙŠ"}', 'microscope'),
-  ('ai',          '{"en":"AI & Data","ckb":"Ú˜ÛŒØ±ÛŒÛŒ Ø¯Û•Ø³ØªÚ©Ø±Ø¯","ar":"Ø§Ù„Ø°ÙƒØ§Ø¡ Ø§Ù„Ø§ØµØ·Ù†Ø§Ø¹ÙŠ"}', 'bot')
+  ('programming', '{"en":"Programming","ckb":"پرۆگرامسازی","ar":"البرمجة"}', 'code'),
+  ('engineering', '{"en":"Engineering","ckb":"ئەندازیاری","ar":"الهندسة"}', 'wrench'),
+  ('medicine',    '{"en":"Medicine","ckb":"پزیشکی","ar":"الطب"}', 'stethoscope'),
+  ('business',    '{"en":"Business","ckb":"بازرگانی","ar":"الأعمال"}', 'briefcase'),
+  ('law',         '{"en":"Law","ckb":"یاسا","ar":"القانون"}', 'scale'),
+  ('agriculture', '{"en":"Agriculture","ckb":"کشتوکاڵ","ar":"الزراعة"}', 'sprout'),
+  ('languages',   '{"en":"Languages","ckb":"زمانەکان","ar":"اللغات"}', 'languages'),
+  ('design',      '{"en":"Design","ckb":"دیزاین","ar":"التصميم"}', 'palette'),
+  ('sports',      '{"en":"Sports","ckb":"وەرزش","ar":"الرياضة"}', 'dumbbell'),
+  ('music',       '{"en":"Music","ckb":"مۆسیقا","ar":"الموسيقى"}', 'music'),
+  ('gaming',      '{"en":"Gaming","ckb":"یاری","ar":"الألعاب"}', 'gamepad-2'),
+  ('photography', '{"en":"Photography","ckb":"وێنەگرتن","ar":"التصوير"}', 'camera'),
+  ('volunteering','{"en":"Volunteering","ckb":"خۆبەخشی","ar":"التطوع"}', 'heart-handshake'),
+  ('research',    '{"en":"Research","ckb":"توێژینەوە","ar":"البحث العلمي"}', 'microscope'),
+  ('ai',          '{"en":"AI & Data","ckb":"ژیریی دەستکرد","ar":"الذكاء الاصطناعي"}', 'bot')
 on conflict (slug) do nothing;
 
--- ===== supabase\seed\01_colleges_departments.sql =====
--- UniHub seed â€” bootstrap college/department structure
+-- ===== seed/01_colleges_departments.sql =====
+-- UniHub seed — bootstrap college/department structure
 -- Generic academic structure applied to every seeded university so onboarding
 -- works day one. Real per-university curation replaces/extends this later
 -- (admin tooling, Phase 2+). Idempotent: skips universities that already have colleges.
@@ -833,76 +1025,76 @@ begin
   loop
     -- Engineering
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Engineering","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ù‡Ù†Ø¯Ø³Ø©"}')
+    values (uni.id, '{"en":"College of Engineering","ckb":"کۆلێژی ئەندازیاری","ar":"كلية الهندسة"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"Software Engineering","ckb":"Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ Ø³Û†ÙØªÙˆÛŽØ±","ar":"Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ø¨Ø±Ù…Ø¬ÙŠØ§Øª"}', 4),
-      (col_id, '{"en":"Civil Engineering","ckb":"Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ Ø´Ø§Ø±Ø³ØªØ§Ù†ÛŒ","ar":"Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ù…Ø¯Ù†ÙŠØ©"}', 4),
-      (col_id, '{"en":"Electrical Engineering","ckb":"Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ Ú©Ø§Ø±Û•Ø¨Ø§","ar":"Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„ÙƒÙ‡Ø±Ø¨Ø§Ø¦ÙŠØ©"}', 4),
-      (col_id, '{"en":"Architecture","ckb":"Ø¦Û•Ù†Ø¯Ø§Ø²ÛŒØ§Ø±ÛŒ ØªÛ•Ù„Ø§Ø±Ø³Ø§Ø²ÛŒ","ar":"Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ø¹Ù…Ø§Ø±Ø©"}', 5);
+      (col_id, '{"en":"Software Engineering","ckb":"ئەندازیاری سۆفتوێر","ar":"هندسة البرمجيات"}', 4),
+      (col_id, '{"en":"Civil Engineering","ckb":"ئەندازیاری شارستانی","ar":"الهندسة المدنية"}', 4),
+      (col_id, '{"en":"Electrical Engineering","ckb":"ئەندازیاری کارەبا","ar":"الهندسة الكهربائية"}', 4),
+      (col_id, '{"en":"Architecture","ckb":"ئەندازیاری تەلارسازی","ar":"هندسة العمارة"}', 5);
 
     -- Science
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Science","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ø²Ø§Ù†Ø³Øª","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ø¹Ù„ÙˆÙ…"}')
+    values (uni.id, '{"en":"College of Science","ckb":"کۆلێژی زانست","ar":"كلية العلوم"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"Computer Science","ckb":"Ø²Ø§Ù†Ø³ØªÛŒ Ú©Û†Ù…Ù¾ÛŒÙˆØªÛ•Ø±","ar":"Ø¹Ù„ÙˆÙ… Ø§Ù„Ø­Ø§Ø³ÙˆØ¨"}', 4),
-      (col_id, '{"en":"Mathematics","ckb":"Ù…Ø§ØªÙ…Ø§ØªÛŒÚ©","ar":"Ø§Ù„Ø±ÙŠØ§Ø¶ÙŠØ§Øª"}', 4),
-      (col_id, '{"en":"Physics","ckb":"ÙÛŒØ²ÛŒØ§","ar":"Ø§Ù„ÙÙŠØ²ÙŠØ§Ø¡"}', 4),
-      (col_id, '{"en":"Chemistry","ckb":"Ú©ÛŒÙ…ÛŒØ§","ar":"Ø§Ù„ÙƒÙŠÙ…ÙŠØ§Ø¡"}', 4),
-      (col_id, '{"en":"Biology","ckb":"Ø¨Ø§ÛŒÛ†Ù„Û†Ø¬ÛŒ","ar":"Ø¹Ù„ÙˆÙ… Ø§Ù„Ø­ÙŠØ§Ø©"}', 4);
+      (col_id, '{"en":"Computer Science","ckb":"زانستی کۆمپیوتەر","ar":"علوم الحاسوب"}', 4),
+      (col_id, '{"en":"Mathematics","ckb":"ماتماتیک","ar":"الرياضيات"}', 4),
+      (col_id, '{"en":"Physics","ckb":"فیزیا","ar":"الفيزياء"}', 4),
+      (col_id, '{"en":"Chemistry","ckb":"کیمیا","ar":"الكيمياء"}', 4),
+      (col_id, '{"en":"Biology","ckb":"بایۆلۆجی","ar":"علوم الحياة"}', 4);
 
     -- Medicine
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Medicine","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ù¾Ø²ÛŒØ´Ú©ÛŒ","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ø·Ø¨"}')
+    values (uni.id, '{"en":"College of Medicine","ckb":"کۆلێژی پزیشکی","ar":"كلية الطب"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"General Medicine","ckb":"Ù¾Ø²ÛŒØ´Ú©ÛŒ Ú¯Ø´ØªÛŒ","ar":"Ø§Ù„Ø·Ø¨ Ø§Ù„Ø¹Ø§Ù…"}', 6),
-      (col_id, '{"en":"Dentistry","ckb":"Ù¾Ø²ÛŒØ´Ú©ÛŒ Ø¯Ø¯Ø§Ù†","ar":"Ø·Ø¨ Ø§Ù„Ø£Ø³Ù†Ø§Ù†"}', 5),
-      (col_id, '{"en":"Pharmacy","ckb":"Ø¯Û•Ø±Ù…Ø§Ù†Ø³Ø§Ø²ÛŒ","ar":"Ø§Ù„ØµÙŠØ¯Ù„Ø©"}', 5),
-      (col_id, '{"en":"Nursing","ckb":"Ù¾Û•Ø±Ø³ØªØ§Ø±ÛŒ","ar":"Ø§Ù„ØªÙ…Ø±ÙŠØ¶"}', 4);
+      (col_id, '{"en":"General Medicine","ckb":"پزیشکی گشتی","ar":"الطب العام"}', 6),
+      (col_id, '{"en":"Dentistry","ckb":"پزیشکی ددان","ar":"طب الأسنان"}', 5),
+      (col_id, '{"en":"Pharmacy","ckb":"دەرمانسازی","ar":"الصيدلة"}', 5),
+      (col_id, '{"en":"Nursing","ckb":"پەرستاری","ar":"التمريض"}', 4);
 
     -- Administration & Economics
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Administration & Economics","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ú©Ø§Ø±Ú¯ÛŽÚ•ÛŒ Ùˆ Ø¦Ø§Ø¨ÙˆÙˆØ±ÛŒ","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø© ÙˆØ§Ù„Ø§Ù‚ØªØµØ§Ø¯"}')
+    values (uni.id, '{"en":"College of Administration & Economics","ckb":"کۆلێژی کارگێڕی و ئابووری","ar":"كلية الإدارة والاقتصاد"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"Business Administration","ckb":"Ú©Ø§Ø±Ú¯ÛŽÚ•ÛŒ Ú©Ø§Ø±","ar":"Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø£Ø¹Ù…Ø§Ù„"}', 4),
-      (col_id, '{"en":"Accounting","ckb":"Ú˜Ù…ÛŽØ±ÛŒØ§Ø±ÛŒ","ar":"Ø§Ù„Ù…Ø­Ø§Ø³Ø¨Ø©"}', 4),
-      (col_id, '{"en":"Economics","ckb":"Ø¦Ø§Ø¨ÙˆÙˆØ±ÛŒ","ar":"Ø§Ù„Ø§Ù‚ØªØµØ§Ø¯"}', 4);
+      (col_id, '{"en":"Business Administration","ckb":"کارگێڕی کار","ar":"إدارة الأعمال"}', 4),
+      (col_id, '{"en":"Accounting","ckb":"ژمێریاری","ar":"المحاسبة"}', 4),
+      (col_id, '{"en":"Economics","ckb":"ئابووری","ar":"الاقتصاد"}', 4);
 
     -- Law & Politics
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Law & Politics","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ ÛŒØ§Ø³Ø§ Ùˆ Ú•Ø§Ù…ÛŒØ§Ø±ÛŒ","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ù‚Ø§Ù†ÙˆÙ† ÙˆØ§Ù„Ø³ÙŠØ§Ø³Ø©"}')
+    values (uni.id, '{"en":"College of Law & Politics","ckb":"کۆلێژی یاسا و ڕامیاری","ar":"كلية القانون والسياسة"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"Law","ckb":"ÛŒØ§Ø³Ø§","ar":"Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†"}', 4),
-      (col_id, '{"en":"Political Science","ckb":"Ø²Ø§Ù†Ø³ØªÛŒ Ú•Ø§Ù…ÛŒØ§Ø±ÛŒ","ar":"Ø§Ù„Ø¹Ù„ÙˆÙ… Ø§Ù„Ø³ÙŠØ§Ø³ÙŠØ©"}', 4);
+      (col_id, '{"en":"Law","ckb":"یاسا","ar":"القانون"}', 4),
+      (col_id, '{"en":"Political Science","ckb":"زانستی ڕامیاری","ar":"العلوم السياسية"}', 4);
 
     -- Languages
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Languages","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ø²Ù…Ø§Ù†","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ù„ØºØ§Øª"}')
+    values (uni.id, '{"en":"College of Languages","ckb":"کۆلێژی زمان","ar":"كلية اللغات"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"English","ckb":"Ø¦ÛŒÙ†Ú¯Ù„ÛŒØ²ÛŒ","ar":"Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©"}', 4),
-      (col_id, '{"en":"Kurdish","ckb":"Ú©ÙˆØ±Ø¯ÛŒ","ar":"Ø§Ù„Ù„ØºØ© Ø§Ù„ÙƒØ±Ø¯ÙŠØ©"}', 4),
-      (col_id, '{"en":"Arabic","ckb":"Ø¹Û•Ø±Û•Ø¨ÛŒ","ar":"Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©"}', 4);
+      (col_id, '{"en":"English","ckb":"ئینگلیزی","ar":"اللغة الإنجليزية"}', 4),
+      (col_id, '{"en":"Kurdish","ckb":"کوردی","ar":"اللغة الكردية"}', 4),
+      (col_id, '{"en":"Arabic","ckb":"عەرەبی","ar":"اللغة العربية"}', 4);
 
     -- Education
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Education","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ù¾Û•Ø±ÙˆÛ•Ø±Ø¯Û•","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„ØªØ±Ø¨ÙŠØ©"}')
+    values (uni.id, '{"en":"College of Education","ckb":"کۆلێژی پەروەردە","ar":"كلية التربية"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"General Education","ckb":"Ù¾Û•Ø±ÙˆÛ•Ø±Ø¯Û•ÛŒ Ú¯Ø´ØªÛŒ","ar":"Ø§Ù„ØªØ±Ø¨ÙŠØ© Ø§Ù„Ø¹Ø§Ù…Ø©"}', 4),
-      (col_id, '{"en":"Psychology","ckb":"Ø¯Û•Ø±ÙˆÙˆÙ†Ù†Ø§Ø³ÛŒ","ar":"Ø¹Ù„Ù… Ø§Ù„Ù†ÙØ³"}', 4);
+      (col_id, '{"en":"General Education","ckb":"پەروەردەی گشتی","ar":"التربية العامة"}', 4),
+      (col_id, '{"en":"Psychology","ckb":"دەروونناسی","ar":"علم النفس"}', 4);
 
     -- Agriculture
     insert into public.colleges (university_id, name)
-    values (uni.id, '{"en":"College of Agriculture","ckb":"Ú©Û†Ù„ÛŽÚ˜ÛŒ Ú©Ø´ØªÙˆÚ©Ø§Úµ","ar":"ÙƒÙ„ÙŠØ© Ø§Ù„Ø²Ø±Ø§Ø¹Ø©"}')
+    values (uni.id, '{"en":"College of Agriculture","ckb":"کۆلێژی کشتوکاڵ","ar":"كلية الزراعة"}')
     returning id into col_id;
     insert into public.departments (college_id, name, stages) values
-      (col_id, '{"en":"Plant Production","ckb":"Ø¨Û•Ø±Ù‡Û•Ù…Ù‡ÛŽÙ†Ø§Ù†ÛŒ Ú•ÙˆÙˆÛ•Ú©","ar":"Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ù†Ø¨Ø§ØªÙŠ"}', 4),
-      (col_id, '{"en":"Animal Production","ckb":"Ø¨Û•Ø±Ù‡Û•Ù…Ù‡ÛŽÙ†Ø§Ù†ÛŒ Ø¦Ø§Ú˜Û•Úµ","ar":"Ø§Ù„Ø¥Ù†ØªØ§Ø¬ Ø§Ù„Ø­ÙŠÙˆØ§Ù†ÙŠ"}', 4);
+      (col_id, '{"en":"Plant Production","ckb":"بەرهەمهێنانی ڕووەک","ar":"الإنتاج النباتي"}', 4),
+      (col_id, '{"en":"Animal Production","ckb":"بەرهەمهێنانی ئاژەڵ","ar":"الإنتاج الحيواني"}', 4);
   end loop;
 end $$;
 

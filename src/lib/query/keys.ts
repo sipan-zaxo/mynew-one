@@ -27,5 +27,10 @@ export const qk = {
     conversations: ['ai', 'conversations'] as const,
     messages: (conversationId: string) => ['ai', 'messages', conversationId] as const,
     usage: ['ai', 'usage'] as const,
+    documents: (conversationId: string) => ['ai', 'documents', conversationId] as const,
+    decks: ['ai', 'decks'] as const,
+    deckCards: (deckId: string) => ['ai', 'deckCards', deckId] as const,
+    quizzes: ['ai', 'quizzes'] as const,
+    quiz: (quizId: string) => ['ai', 'quiz', quizId] as const,
   },
 } as const;

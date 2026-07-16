@@ -47,3 +47,6 @@ example
 
 # tooling
 .qodo/
+
+# Supabase CLI scratch
+supabase/.temp/

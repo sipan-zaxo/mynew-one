@@ -5,6 +5,8 @@ import {
   Calculator,
   Code,
   Languages,
+  Layers,
+  ListChecks,
   MessageSquarePlus,
   PenLine,
   Pin,
@@ -125,6 +127,53 @@ export function AiHomeScreen() {
                 </Text>
               </Card>
             ))}
+          </View>
+        </View>
+
+        {/* Study tools */}
+        <View style={{ gap: spacing.xs }}>
+          <Text variant="title3">{t('ai.studyToolsSection')}</Text>
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Card
+              onPress={() => router.push('/ai/decks')}
+              style={{ flex: 1, alignItems: 'center', gap: spacing.xs }}
+            >
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: radius.sm,
+                  backgroundColor: `${moduleAccents.ai}1F`,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Layers size={20} color={moduleAccents.ai} strokeWidth={1.75} />
+              </View>
+              <Text variant="caption" color="textSecondary" numberOfLines={1}>
+                {t('ai.decksTitle')}
+              </Text>
+            </Card>
+            <Card
+              onPress={() => router.push('/ai/quizzes')}
+              style={{ flex: 1, alignItems: 'center', gap: spacing.xs }}
+            >
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: radius.sm,
+                  backgroundColor: `${moduleAccents.ai}1F`,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <ListChecks size={20} color={moduleAccents.ai} strokeWidth={1.75} />
+              </View>
+              <Text variant="caption" color="textSecondary" numberOfLines={1}>
+                {t('ai.quizzesTitle')}
+              </Text>
+            </Card>
           </View>
         </View>
 
