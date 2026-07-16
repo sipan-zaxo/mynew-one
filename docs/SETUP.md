@@ -59,6 +59,12 @@ Functions: `ai-chat` (streaming chat + RAG retrieval over attached documents),
 
 Optional env overrides (same `secrets set` command): `AI_MODEL_CHAT` (default `gemini-2.5-flash`), `AI_EMBED_MODEL` (default `gemini-embedding-001`), `AI_FREE_DAILY_MESSAGES` (default 15), `AI_FREE_DAILY_UPLOADS` (default 2 — raise while testing), `AI_MAX_DOC_PAGES` (default 30), `AI_MAX_OUTPUT_TOKENS` (default 2048).
 
+## 5. Phase 4 — Community
+
+Paste `supabase/migrations/00009_community.sql`, then `supabase/seed/02_communities.sql`
+(starter communities) in the SQL Editor. No Edge Functions needed — votes,
+counters and hot ranking are trigger-maintained in Postgres.
+
 ## Later phases will add
 
 - Moderation pipeline + resource publish queue (flips resources.status default to 'pending')

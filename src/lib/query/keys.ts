@@ -23,6 +23,12 @@ export const qk = {
     myUploads: ['library', 'myUploads'] as const,
     recent: (departmentId: string | null) => ['library', 'recent', departmentId] as const,
   },
+  community: {
+    communities: ['community', 'communities'] as const,
+    feed: (filters: unknown) => ['community', 'feed', filters] as const,
+    post: (postId: string) => ['community', 'post', postId] as const,
+    comments: (postId: string) => ['community', 'comments', postId] as const,
+  },
   ai: {
     conversations: ['ai', 'conversations'] as const,
     messages: (conversationId: string) => ['ai', 'messages', conversationId] as const,
