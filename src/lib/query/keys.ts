@@ -29,6 +29,20 @@ export const qk = {
     post: (postId: string) => ['community', 'post', postId] as const,
     comments: (postId: string) => ['community', 'comments', postId] as const,
   },
+  chats: {
+    conversations: ['chats', 'conversations'] as const,
+    dmMessages: (conversationId: string) => ['chats', 'dmMessages', conversationId] as const,
+    dmOther: (conversationId: string) => ['chats', 'dmOther', conversationId] as const,
+    userSearch: (query: string) => ['chats', 'userSearch', query] as const,
+    myGroups: ['chats', 'myGroups'] as const,
+    groupsDiscover: (query: string) => ['chats', 'groupsDiscover', query] as const,
+    group: (groupId: string) => ['chats', 'group', groupId] as const,
+    groupMessages: (groupId: string) => ['chats', 'groupMessages', groupId] as const,
+  },
+  notifications: {
+    list: ['notifications', 'list'] as const,
+    unread: ['notifications', 'unread'] as const,
+  },
   ai: {
     conversations: ['ai', 'conversations'] as const,
     messages: (conversationId: string) => ['ai', 'messages', conversationId] as const,

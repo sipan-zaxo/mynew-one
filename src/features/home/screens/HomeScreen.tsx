@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import {
+  Bell,
   Bot,
   Briefcase,
   Calculator,
@@ -18,6 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuthStore } from '@/features/auth';
 import { resourceRepository, ResourceCard } from '@/features/library';
+import { notificationsRepository } from '@/features/notifications';
 import { qk } from '@/lib/query/keys';
 import { Screen } from '@/shared/components/layout/Screen';
 import { Card, PressableScale, Text } from '@/shared/components/ui';
@@ -50,11 +52,19 @@ const QUICK_ACTIONS: QuickAction[] = [
 
 export function HomeScreen() {
   const { t } = useTranslation();
-  const { spacing, radius } = useTheme();
+  const { colors, spacing, radius } = useTheme();
   const insets = useSafeAreaInsets();
   const profile = useAuthStore((s) => s.profile);
+  const status = useAuthStore((s) => s.status);
 
   const firstName = profile?.fullName.split(/\s+/)[0] ?? t('home.studentFallback');
+
+  const unread = useQuery({
+    queryKey: qk.notifications.unread,
+    queryFn: notificationsRepository.unreadCount,
+    enabled: status === 'signedIn',
+    refetchInterval: 60_000,
+  });
 
   const recent = useQuery({
     queryKey: qk.library.recent(profile?.departmentId ?? null),
@@ -65,12 +75,59 @@ export function HomeScreen() {
   return (
     <Screen padded={false}>
       <View style={{ paddingTop: insets.top + spacing.md, gap: spacing.section }}>
-        {/* Greeting */}
-        <View style={{ paddingHorizontal: spacing.gutter, gap: spacing.xxs }}>
-          <Text variant="title1">{t(greetingKey(), { name: firstName })}</Text>
-          <Text variant="callout" color="textSecondary">
-            {t('common.tagline')}
-          </Text>
+        {/* Greeting + notifications bell */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'flex-start',
+            paddingHorizontal: spacing.gutter,
+            gap: spacing.sm,
+          }}
+        >
+          <View style={{ flex: 1, gap: spacing.xxs }}>
+            <Text variant="title1">{t(greetingKey(), { name: firstName })}</Text>
+            <Text variant="callout" color="textSecondary">
+              {t('common.tagline')}
+            </Text>
+          </View>
+          {status === 'signedIn' ? (
+            <PressableScale
+              onPress={() => router.push('/notifications')}
+              accessibilityLabel={t('notifications.title')}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: radius.sm,
+                backgroundColor: colors.bgSurface,
+                borderWidth: 1,
+                borderColor: colors.borderSubtle,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Bell size={20} color={colors.textPrimary} strokeWidth={2} />
+              {(unread.data ?? 0) > 0 ? (
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: 8,
+                    right: 8,
+                    minWidth: 16,
+                    height: 16,
+                    borderRadius: 8,
+                    backgroundColor: colors.danger,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    paddingHorizontal: 3,
+                  }}
+                >
+                  <Text variant="caption" color="textInverse" style={{ fontSize: 10, lineHeight: 12 }}>
+                    {Math.min(unread.data ?? 0, 99)}
+                  </Text>
+                </View>
+              ) : null}
+            </PressableScale>
+          ) : null}
         </View>
 
         {/* Streak hero */}
