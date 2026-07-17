@@ -450,7 +450,7 @@ export const communityRepository = {
   },
 
   async report(
-    entityType: 'post' | 'comment',
+    entityType: 'post' | 'comment' | 'listing',
     entityId: string,
     reason: ReportReason,
   ): Promise<void> {

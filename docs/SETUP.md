@@ -70,6 +70,12 @@ fan-out are trigger-maintained in Postgres, and chat updates arrive over
 Supabase Realtime (00010 adds group_messages/messages/notifications to the
 `supabase_realtime` publication; RLS still applies to subscribers).
 
+## 6. Phase 5 — Marketplace
+
+Paste `supabase/migrations/00011_marketplace.sql` in the SQL Editor. Seller
+chat reuses the DM system; favorites reuse bookmarks — all in Postgres, no
+Edge Functions.
+
 ## Later phases will add
 
 - Moderation pipeline + resource publish queue (flips resources.status default to 'pending')

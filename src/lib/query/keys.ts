@@ -29,6 +29,12 @@ export const qk = {
     post: (postId: string) => ['community', 'post', postId] as const,
     comments: (postId: string) => ['community', 'comments', postId] as const,
   },
+  marketplace: {
+    list: (filters: unknown) => ['marketplace', 'list', filters] as const,
+    detail: (listingId: string) => ['marketplace', 'detail', listingId] as const,
+    mine: ['marketplace', 'mine'] as const,
+    favorites: ['marketplace', 'favorites'] as const,
+  },
   chats: {
     conversations: ['chats', 'conversations'] as const,
     dmMessages: (conversationId: string) => ['chats', 'dmMessages', conversationId] as const,

@@ -43,7 +43,12 @@ interface QuickAction {
 const QUICK_ACTIONS: QuickAction[] = [
   { icon: Bot, labelKey: 'home.actions.ai', accent: moduleAccents.ai, route: '/ai' },
   { icon: Library, labelKey: 'tabs.library', accent: moduleAccents.library, route: '/library' },
-  { icon: ShoppingBag, labelKey: 'home.actions.marketplace', accent: moduleAccents.marketplace },
+  {
+    icon: ShoppingBag,
+    labelKey: 'home.actions.marketplace',
+    accent: moduleAccents.marketplace,
+    route: '/marketplace',
+  },
   { icon: Briefcase, labelKey: 'home.actions.jobs', accent: moduleAccents.jobs },
   { icon: CalendarDays, labelKey: 'home.actions.events', accent: moduleAccents.events },
   { icon: Calculator, labelKey: 'home.actions.gpa', accent: moduleAccents.tutoring },
