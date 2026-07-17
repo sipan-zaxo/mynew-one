@@ -29,6 +29,25 @@ export const qk = {
     post: (postId: string) => ['community', 'post', postId] as const,
     comments: (postId: string) => ['community', 'comments', postId] as const,
   },
+  jobs: {
+    list: (filters: unknown) => ['jobs', 'list', filters] as const,
+    detail: (jobId: string) => ['jobs', 'detail', jobId] as const,
+    mine: ['jobs', 'mine'] as const,
+    applications: ['jobs', 'applications'] as const,
+    applicants: (jobId: string) => ['jobs', 'applicants', jobId] as const,
+  },
+  events: {
+    list: (type: string | null) => ['events', 'list', type] as const,
+    detail: (eventId: string) => ['events', 'detail', eventId] as const,
+    tickets: ['events', 'tickets'] as const,
+  },
+  tutoring: {
+    list: (filters: unknown) => ['tutoring', 'list', filters] as const,
+    detail: (tutorId: string) => ['tutoring', 'detail', tutorId] as const,
+    reviews: (tutorId: string) => ['tutoring', 'reviews', tutorId] as const,
+    me: ['tutoring', 'me'] as const,
+    bookings: ['tutoring', 'bookings'] as const,
+  },
   marketplace: {
     list: (filters: unknown) => ['marketplace', 'list', filters] as const,
     detail: (listingId: string) => ['marketplace', 'detail', listingId] as const,

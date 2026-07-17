@@ -44,7 +44,8 @@
           "photosPermission": "UniHub uses your photos to set a profile picture and share images.",
           "cameraPermission": "UniHub uses the camera to take a profile picture and share photos."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

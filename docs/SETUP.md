@@ -76,6 +76,19 @@ Paste `supabase/migrations/00011_marketplace.sql` in the SQL Editor. Seller
 chat reuses the DM system; favorites reuse bookmarks — all in Postgres, no
 Edge Functions.
 
+## 7. Phase 5 — Jobs, Tutoring, Events
+
+1. Paste `supabase/migrations/00012_jobs_tutoring_events.sql` in the SQL Editor.
+2. Deploy the ticket function and set its signing secret (any long random string):
+
+```bash
+npx supabase functions deploy event-tickets --project-ref rtgbtrjpbbvruphvyrgt
+npx supabase secrets set EVENT_TICKET_SECRET=<long-random-string> --project-ref rtgbtrjpbbvruphvyrgt
+```
+
+Event tickets are HMAC-signed QR codes issued/verified only by this function;
+the organizer scans them with the in-app camera scanner.
+
 ## Later phases will add
 
 - Moderation pipeline + resource publish queue (flips resources.status default to 'pending')

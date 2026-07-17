@@ -8,6 +8,7 @@ import {
   Calculator,
   CalendarDays,
   Flame,
+  GraduationCap,
   Library,
   ShoppingBag,
   Timer,
@@ -49,9 +50,10 @@ const QUICK_ACTIONS: QuickAction[] = [
     accent: moduleAccents.marketplace,
     route: '/marketplace',
   },
-  { icon: Briefcase, labelKey: 'home.actions.jobs', accent: moduleAccents.jobs },
-  { icon: CalendarDays, labelKey: 'home.actions.events', accent: moduleAccents.events },
-  { icon: Calculator, labelKey: 'home.actions.gpa', accent: moduleAccents.tutoring },
+  { icon: Briefcase, labelKey: 'home.actions.jobs', accent: moduleAccents.jobs, route: '/jobs' },
+  { icon: CalendarDays, labelKey: 'home.actions.events', accent: moduleAccents.events, route: '/events' },
+  { icon: GraduationCap, labelKey: 'home.actions.tutoring', accent: moduleAccents.tutoring, route: '/tutors' },
+  { icon: Calculator, labelKey: 'home.actions.gpa', accent: moduleAccents.focus },
   { icon: Timer, labelKey: 'home.actions.focus', accent: moduleAccents.focus },
 ];
 
